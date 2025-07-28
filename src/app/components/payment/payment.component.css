@@ -1,0 +1,14 @@
+.wave-bg {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 250px;
+  z-index: 1;
+}
+
+.modern-card {
+  background-color: #fff;
+  border-radius: 20px;
+  position: relative;
+  z-index: 10;
+}

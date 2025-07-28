@@ -1,29 +1,30 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router, NavigationEnd } from '@angular/router';
 import { RouterOutlet } from '@angular/router';
-import { VideoManagementComponent } from './components/video-management/video-management.component';
+import { filter } from 'rxjs/operators';
+
 import { SidebarComponent } from './components/sidebar/sidebar.component';
-import { AddVideoComponent } from './components/add-video/add-video.component';
-import { EditVideoComponent } from './components/edit-video/edit-video.component';
-import { StoryManagementComponent } from './components/story-management/story-management.component';
-import { AddStoryComponent } from './components/add-story/add-story.component';
-import { EditStoryComponent } from './components/edit-story/edit-story.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
     RouterOutlet,
-    VideoManagementComponent,
-    SidebarComponent,
-    AddVideoComponent,
-    EditVideoComponent,
-    StoryManagementComponent,
-    AddStoryComponent,
-    EditStoryComponent,
+    SidebarComponent,    
   ],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css',
+  styleUrls: ['./app.component.css'],
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   title = 'KidZone';
+
+  constructor(private router: Router) {}
+
+  ngOnInit(): void {
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe(() => {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      });
+  }
 }

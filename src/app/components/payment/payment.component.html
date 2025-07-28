@@ -1,0 +1,38 @@
+<div dir="rtl" class="d-flex align-items-center justify-content-center"
+     style="min-height: 100vh; background-color: #f5f7fa; font-family: 'Cairo', sans-serif;">
+  <div class="w-100" style="max-width: 600px; background-color: #fff; padding: 40px; border-radius: 16px; box-shadow: 0 0 20px rgba(0,0,0,0.08);">
+
+    <!-- العنوان -->
+    <h2 class="text-center mb-4 text-primary fw-bold">إتمام الدفع</h2>
+    <p class="mb-4 text-center text-muted">
+      خطة <strong>{{ plan?.name }}</strong> بسعر <strong>{{ plan?.price }} جنيه</strong>
+    </p>
+
+    <!-- نموذج الدفع -->
+    <form (ngSubmit)="payNow()">
+      <div class="mb-3">
+        <label class="form-label">اسم صاحب البطاقة</label>
+        <input type="text" class="form-control text-end" [(ngModel)]="card.name" name="name" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">رقم البطاقة</label>
+        <input type="text" class="form-control text-end" [(ngModel)]="card.number" name="number" required />
+      </div>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <label class="form-label">تاريخ الانتهاء</label>
+          <input type="text" class="form-control text-end" placeholder="MM/YY" [(ngModel)]="card.expiry" name="expiry" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">CVV</label>
+          <input type="text" class="form-control text-end" [(ngModel)]="card.cvv" name="cvv" required />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-warning w-100 mt-4 fw-bold">ادفع الآن</button>
+    </form>
+
+  </div>
+</div>

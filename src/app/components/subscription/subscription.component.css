@@ -1,0 +1,18 @@
+
+  .form-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+  }
+
+  .btn-yellow {
+    background-color: #f4ce4e;
+    color: #000;
+    border: none;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .btn-yellow:hover {
+    background-color: #e7be3a;
+  }

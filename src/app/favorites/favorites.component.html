@@ -1,0 +1,38 @@
+<div class="container mt-5" dir="rtl">
+  <h2 class="text-center text-danger fw-bold mb-4">المفضله</h2>
+
+  <div *ngIf="favorites.length === 0" class="text-center text-muted">
+    <p>لم يتم إضافة أي عناصر إلى المفضلة .</p>
+  </div>
+
+  <div class="row" *ngIf="favorites.length > 0">
+    <div
+      class="col-md-4 mb-4"
+      *ngFor="let item of favorites"
+    >
+      <div class="card shadow-sm h-100 rounded-4">
+        <a [routerLink]="['/', item.type, item.id]">
+          <img
+            *ngIf="item.type === 'story'"
+            [src]="item.imageUrl"
+            class="card-img-top rounded-top-4"
+            style="height: 200px; object-fit: cover;"
+            alt="{{ item.title }}"
+          />
+          <video
+            *ngIf="item.type === 'video'"
+            [src]="item.url"
+            class="card-img-top rounded-top-4"
+            muted
+            style="height: 200px; object-fit: cover;"
+          ></video>
+        </a>
+        <div class="card-body text-center">
+          <h5 class="card-title text-info">{{ item.title }}</h5>
+          <p class="text-muted">الفئة العمرية: {{ item.ageGroup }}</p>
+          <button (click)="remove(item)" class="btn btn-outline-danger btn-sm rounded-pill">إزالة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

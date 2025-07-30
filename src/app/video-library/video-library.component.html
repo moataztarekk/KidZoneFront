@@ -1,0 +1,77 @@
+<div class="container mt-5" dir="rtl">
+  <h2
+    class="mb-4 text-center text-primary fw-bold"
+    style="font-family: 'Comic Sans MS', cursive;"
+  >
+    فيديوهات كيدزون
+  </h2>
+
+  <!-- Filter by age group-->
+  <div class="row mb-5 justify-content-center">
+    <div class="col-md-5">
+      <label for="ageGroup" class="form-label fw-bold text-secondary">
+        الفلترة حسب الفئة العمرية:
+      </label>
+      <select
+        id="ageGroup"
+        class="form-select border-primary rounded-pill"
+        [(ngModel)]="selectedAgeGroup"
+        (change)="filterVideos()"
+      >
+        <option value="">كل الأعمار</option>
+        <option value="3-5">من 3 إلى 5 سنوات</option>
+        <option value="6-9">من 6 إلى 9 سنوات</option>
+        <option value="10+">10 سنوات فأكثر</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- video show -->
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let video of filteredVideos">
+      <div class="card h-100 shadow-lg border-0 rounded-4 bg-light">
+        <a [routerLink]="['/video', video.id]" class="text-decoration-none">
+          <video
+            [src]="video.url"
+            class="card-img-top rounded-top-4"
+            muted
+            preload="metadata"
+            style="height: 200px; object-fit: cover;"
+          ></video>
+        </a>
+        <div class="card-body text-center d-flex flex-column">
+          <h5 class="card-title text-info fw-bold">{{ video.title }}</h5>
+          <p class="card-text text-muted">الفئة العمرية: {{ video.ageGroup }}</p>
+
+          <div class="mt-auto d-flex justify-content-center gap-2">
+            <a
+              [routerLink]="['/video', video.id]"
+              class="btn btn-outline-primary btn-sm rounded-pill"
+            >
+              ▶️ مشاهدة الآن
+            </a>
+
+            <!--Fav btn-->
+            <button
+              class="btn btn-sm rounded-pill"
+              [ngClass]="{
+                'btn-danger': isFavorite(video.id),
+                'btn-outline-danger': !isFavorite(video.id)
+              }"
+              (click)="toggleFavorite(video)"
+              aria-label="إضافة إلى المفضلة"
+            >
+              <i
+                class="bi"
+                [ngClass]="{
+                  'bi-heart-fill': isFavorite(video.id),
+                  'bi-heart': !isFavorite(video.id)
+                }"
+              ></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

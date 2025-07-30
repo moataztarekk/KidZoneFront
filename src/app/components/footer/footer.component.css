@@ -1,9 +1,9 @@
 /* Footer Base */
 .kidszone-footer {
-    background-color:#f4ce4e;
+    background-color:gray;
     color: #fff;
     padding: 3rem 1rem 2rem;
-    direction: rtl; 
+    direction: rtl;
     font-family: 'Cairo', sans-serif;
 }
 
@@ -84,7 +84,7 @@
 .fa-cc-visa { color: #1a1f71; }
 .fa-cc-mastercard { color: #eb001b; }
 .fa-money-bill-wave { color: #28a745; }
-.fa-mobile-alt { color: #f00; } 
+.fa-mobile-alt { color: #f00; }
 .fa-cc-paypal { color: #003087; }
 .fa-cc-apple-pay { color: #000; }
 

@@ -16,19 +16,19 @@ import { HeroComponent } from './components/hero/hero.component';
 import { ThankYouComponent } from './components/thank-you/thank-you.component';
 
 export const routes: Routes = [
-    { path: 'login', component: LoginComponent },
-  { path: 'register', component: RegisterComponent },
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  {path: 'login', component: LoginComponent },
+  {path: 'register', component: RegisterComponent },
+  {path: '', redirectTo: 'login', pathMatch: 'full' },
 
-  { path: 'videoManage', component: VideoManagementComponent },
-  { path: 'videoManage/add', component: AddVideoComponent },
-  { path: 'videoManage/edit', component: EditVideoComponent },
-  { path: 'storyManage', component: StoryManagementComponent },
-  { path: 'storyManage/add', component: AddStoryComponent },
-  { path: 'storyManage/edit', component: EditStoryComponent },
+  {path: 'videoManage', component: VideoManagementComponent },
+  {path: 'videoManage/add', component: AddVideoComponent },
+  {path: 'videoManage/edit', component: EditVideoComponent },
+  {path: 'storyManage', component: StoryManagementComponent },
+  {path: 'storyManage/add', component: AddStoryComponent },
+  {path: 'storyManage/edit', component: EditStoryComponent },
   {path: 'users', component: UsersComponent },
   {path: 'category', component: CategoryComponent },
-  { path: 'add-category', component: AddCategoryComponent },
+  {path: 'add-category', component: AddCategoryComponent },
   {path: 'edit-category', component: EditCategoryComponent },
   {path:'report',component:ReportComponent},
   {path: 'hero', component: HeroComponent},
@@ -48,6 +48,6 @@ export const routes: Routes = [
       ),
   },
   { path: 'thank-you', component: ThankYouComponent },
-    { path: '', redirectTo: 'videoManage', pathMatch: 'full' },
+  { path: '', redirectTo: 'videoManage', pathMatch: 'full' },
   { path: '**', redirectTo: 'videoManage' },
-];
+]

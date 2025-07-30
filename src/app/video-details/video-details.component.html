@@ -1,0 +1,95 @@
+<div *ngIf="video" class="container mt-5" dir="rtl">
+  <div class="card shadow-lg rounded-4 p-4 bg-light">
+    <h2 class="text-center text-primary fw-bold mb-4" style="font-family: 'Comic Sans MS', cursive;">
+      {{ video.title }}
+    </h2>
+
+    <!-- video -->
+    <div class="text-center mb-4">
+      <video
+        [src]="video.url"
+        controls
+        class="rounded-3"
+        style="width: 100%; max-height: 480px; object-fit: contain;"
+      ></video>
+    </div>
+
+    <!-- Video info -->
+    <div class="text-center mb-4">
+      <p class="mb-1 text-secondary"><strong>الفئة العمرية:</strong> {{ video.ageGroup }}</p>
+      <p class="mb-1 text-secondary"><strong>عدد المشاهدات:</strong> {{ video.views }}</p>
+    </div>
+
+    <!-- Fav btn -->
+    <div class="text-center mb-4">
+      <button
+        class="btn btn-sm rounded-pill"
+        [ngClass]="{
+          'btn-danger': isFavorite,
+          'btn-outline-danger': !isFavorite
+        }"
+        (click)="toggleFavorite()"
+      >
+        <i
+          class="bi me-1"
+          [ngClass]="{
+            'bi-heart-fill': isFavorite,
+            'bi-heart': !isFavorite
+          }"
+        ></i>
+        {{ isFavorite ? 'إزالة من المفضلة' : 'أضف إلى المفضلة' }}
+      </button>
+    </div>
+
+    <!-- Like and dis -->
+    <div class="d-flex justify-content-center gap-4 mb-4">
+      <button
+        class="btn rounded-pill px-4"
+        [ngClass]="{
+          'btn-success': selectedLike === 'like',
+          'btn-outline-success': selectedLike !== 'like'
+        }"
+        (click)="like()"
+      >
+        👍 إعجاب ({{ video.likes }})
+      </button>
+
+      <button
+        class="btn rounded-pill px-4"
+        [ngClass]="{
+          'btn-danger': selectedLike === 'dislike',
+          'btn-outline-danger': selectedLike !== 'dislike'
+        }"
+        (click)="dislike()"
+      >
+        👎 عدم إعجاب ({{ video.dislikes }})
+      </button>
+    </div>
+
+  <!-- Comments -->
+    <div class="bg-white rounded-4 p-3 shadow-sm">
+      <h5 class="text-info fw-bold mb-3">التعليقات:</h5>
+
+      <ul class="list-group mb-3">
+        <li
+          *ngFor="let comment of video.comments"
+          class="list-group-item border-0 border-bottom"
+        >
+          <strong>{{ comment.user }}:</strong> {{ comment.content }}
+        </li>
+      </ul>
+
+      <div class="input-group">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="أضف تعليقًا..."
+          [(ngModel)]="newComment"
+          (keyup.enter)="addComment()"
+        />
+        <button class="btn btn-danger rounded-start-5" (click)="addComment()">إرسال</button>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,6 +1,6 @@
 <div *ngIf="story" class="container mt-5 mb-5" dir="rtl">
   <div class="card shadow-lg rounded-4 p-4 bg-light">
-    <h2 class="text-center text-primary fw-bold mb-4" style="font-family: 'Comic Sans MS', cursive;">
+    <h2 class="text-center fw-bold mb-4" style="font-family: 'Comic Sans MS', cursive; color: #296a78;">
       {{ story.title }}
     </h2>
 
@@ -72,7 +72,7 @@
 
   <!-- Comments -->
     <div class="bg-white rounded-4 p-3 shadow-sm">
-      <h5 class="text-info fw-bold mb-3">التعليقات:</h5>
+      <h5 class="fw-bold mb-3" style="color: #296a78;">التعليقات:</h5>
 
       <ul class="list-group mb-3">
         <li *ngFor="let comment of story.comments" class="list-group-item border-0 border-bottom">

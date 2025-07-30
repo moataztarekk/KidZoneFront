@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   standalone: true,
   selector: 'app-payment',
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule,CommonModule,RouterModule],
   templateUrl: './payment.component.html',
   styleUrls: ['./payment.component.css']
 })

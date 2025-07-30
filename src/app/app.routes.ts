@@ -19,6 +19,7 @@ import { VideoLibraryComponent } from './components/video-library/video-library.
 import { StoryLibraryComponent } from './components/story-library/story-library.component';
 import { StoryDetailsComponent } from './components/story-details/story-details.component';
 import { FavoritesComponent } from './favorites/favorites.component';
+import { PaymentComponent } from './components/payment/payment.component';
 
 export const routes: Routes = [
   {path: '', redirectTo: 'login', pathMatch: 'full' },

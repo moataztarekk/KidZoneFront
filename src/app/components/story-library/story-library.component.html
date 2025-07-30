@@ -1,6 +1,6 @@
 <div class="container mt-5 mb-5" dir="rtl">
   <h2 class="mb-4 text-center fw-bold" style="font-family: 'Comic Sans MS', cursive;color: #296a78;">
-    قصص كيدزون
+    قصص وروايات
   </h2>
 
   <!-- Filter by age group-->
@@ -37,7 +37,7 @@
         </a>
 
         <div class="card-body text-center d-flex flex-column">
-          <h5 class="card-title text-success fw-bold">{{ story.title }}</h5>
+          <h5 class="card-title fw-bold" style="color: #296a78;">{{ story.title }}</h5>
           <p class="card-text text-muted">{{ story.description }}</p>
           <p class="card-text text-muted">الفئة العمرية: {{ story.ageGroup }}</p>
 
@@ -45,7 +45,8 @@
           <div class="mt-auto d-flex justify-content-center gap-2">
             <a
               [routerLink]="['/story', story.id]"
-              class="btn btn-outline-success btn-sm rounded-pill"
+              class="btn btn-sm rounded-pill hover"
+              style="border: 1px solid #296a78;"
             >
               📖 قراءة القصة
             </a>

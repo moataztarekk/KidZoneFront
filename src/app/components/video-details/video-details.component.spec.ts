@@ -11,7 +11,7 @@ describe('VideoDetailsComponent', () => {
       imports: [VideoDetailsComponent]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(VideoDetailsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

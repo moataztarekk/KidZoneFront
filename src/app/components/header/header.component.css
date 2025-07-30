@@ -1,5 +1,5 @@
 .navbar {
-  background-color:#f4ce4e;
+  background-color:wheat;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -103,8 +103,8 @@
   }
 
   .login-btn {
-    border: 1px solid#a9fd0d;
-    color:#a9fd0d ;
+    border: 1px solid#296a78;
+    color:#296a78 ;
 
     &:hover {
       background-color: #e7f1ff;
@@ -113,12 +113,13 @@
   }
 
   .register-btn {
-    background-color: #0d6efd;
+    background-color: #296a78;
     color: white;
 
     &:hover {
-      background-color: #0b5ed7;
+      background-color: #e7f1ff;
       transform: translateY(-2px);
+      color: #296a78;
       box-shadow: 0 2px 5px rgba(13, 110, 253, 0.3);
     }
   }

@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { IStory } from '../Models/istory';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { FavoriteService } from '../services/favorites.service';
+import { IStory } from '../../Models/istory';
+import { FavoriteService } from '../../services/favorites.service';
 
 @Component({
   selector: 'app-story-library',

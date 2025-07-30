@@ -2,8 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { IVideo } from '../Models/ivideo';
-import { FavoriteService } from '../services/favorites.service';
+import { FavoriteService } from '../../services/favorites.service';
+import { IVideo } from '../../Models/ivideo';
 
 @Component({
   selector: 'app-video-library',

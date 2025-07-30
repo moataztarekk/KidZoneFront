@@ -15,7 +15,7 @@ body {
 /* Hero Section */
 .hero-image-container {
   position: relative;
-  height: 400px;
+  height: 70%;
   overflow: hidden;
 }
 
@@ -71,14 +71,14 @@ body {
 }
 
 .search-btn {
-  background-color: #f4ce4e;
+  background-color: #296a78;
   color: white;
   border: none;
   padding: 10px 20px;
   border-radius: 20px;
   cursor: pointer;
   font-weight: bold;
-  
+
 }
 
 .search-btn:hover {
@@ -95,9 +95,9 @@ body {
 }
 
 .filter-btn {
-  background-color: #fff;
-  border: 2px solid #f4ce4e;
-  color: #f4ce4e;
+  background-color: #296a78;
+  border: 2px solid #296a78;
+  color: white;
   padding: 8px 16px;
   border-radius: 20px;
   cursor: pointer;
@@ -106,8 +106,8 @@ body {
 
 .filter-btn.active,
 .filter-btn:hover {
-  background-color: #f4ce4e;
-  color: white;
+  background-color: wheat;
+  color: black;
 }
 
 /* Results Section */

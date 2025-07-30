@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
-import { IVideo } from '../Models/ivideo';
 import { FormsModule } from '@angular/forms';
-import { FavoriteService } from '../services/favorites.service';
+import { FavoriteService } from '../../services/favorites.service';
+import { IVideo } from '../../Models/ivideo';
 
 
 @Component({

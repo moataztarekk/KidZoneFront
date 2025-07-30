@@ -27,12 +27,12 @@ export class VideoDetailsComponent implements OnInit {
       title: 'Learn Numbers',
       url: 'https://www.w3schools.com/html/mov_bbb.mp4',
       ageGroup: '3-5',
-      likes: 10,
-      dislikes: 1,
+      likes: 0,
+      dislikes: 0,
       views: 200,
       comments: [
-        { user: 'احمد', content: 'رائع' },
-        { user: 'معتز', content: 'مفيد جدا' }
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
       ]
     },
     {
@@ -40,12 +40,64 @@ export class VideoDetailsComponent implements OnInit {
       title: 'Science for Kids',
       url: 'https://www.w3schools.com/html/movie.mp4',
       ageGroup: '6-9',
-      likes: 20,
-      dislikes: 2,
+      likes: 0,
+      dislikes: 0,
       views: 500,
       comments: [
-        { user: 'احمد', content: 'رائع' },
-        { user: 'معتز', content: 'مفيد جدا' }
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
+      ]
+    },
+    {
+      id: 3,
+      title: 'Learn Numbers',
+      url: 'https://www.w3schools.com/html/mov_bbb.mp4',
+      ageGroup: '3-5',
+      likes: 0,
+      dislikes: 0,
+      views: 200,
+      comments: [
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
+      ]
+    },
+    {
+      id: 4,
+      title: 'Learn Numbers',
+      url: 'https://www.w3schools.com/html/mov_bbb.mp4',
+      ageGroup: '3-5',
+      likes: 0,
+      dislikes: 0,
+      views: 200,
+      comments: [
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
+      ]
+    },
+    {
+      id: 5,
+      title: 'Science for Kids',
+      url: 'https://www.w3schools.com/html/movie.mp4',
+      ageGroup: '6-9',
+      likes: 0,
+      dislikes: 0,
+      views: 500,
+      comments: [
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
+      ]
+    },
+    {
+      id: 6,
+      title: 'Science for Kids',
+      url: 'https://www.w3schools.com/html/movie.mp4',
+      ageGroup: '10+',
+      likes: 0,
+      dislikes: 0,
+      views: 500,
+      comments: [
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
       ]
     }
   ];

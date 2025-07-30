@@ -23,8 +23,8 @@ export class StoryLibraryComponent implements OnInit {
         ageGroup: '6-9',
       imageUrl: 'https://pic.pnnet.dev/256x256',
         comments: [
-        { user: 'Sara', text: 'Great story!' },
-        { user: 'Omar', text: 'Very inspiring!' }
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
       ],
       isFavorite: false,
       },
@@ -36,8 +36,8 @@ export class StoryLibraryComponent implements OnInit {
         ageGroup: '10+',
         imageUrl: 'https://pic.pnnet.dev/256x256',
         comments: [
-        { user: 'Sara', text: 'Great story!' },
-        { user: 'Omar', text: 'Very inspiring!' }
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
       ],
       isFavorite: false,
       },
@@ -49,8 +49,8 @@ export class StoryLibraryComponent implements OnInit {
         ageGroup: '3-5',
         imageUrl: 'https://pic.pnnet.dev/256x256',
         comments: [
-        { user: 'Sara', text: 'Great story!' },
-        { user: 'Omar', text: 'Very inspiring!' }
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
       ],
       isFavorite: false,
       },
@@ -62,8 +62,8 @@ export class StoryLibraryComponent implements OnInit {
         ageGroup: '6-9',
         imageUrl: 'https://pic.pnnet.dev/256x256',
         comments: [
-        { user: 'Sara', text: 'Great story!' },
-        { user: 'Omar', text: 'Very inspiring!' }
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
       ],
       isFavorite: false,
       },

@@ -27,8 +27,8 @@ export class VideoLibraryComponent implements OnInit{
       dislikes: 0,
       views: 200,
       comments: [
-        { user: 'Moataz', content: 'Amazing!' },
-        { user: 'Ahmed', content: 'My kid loved it!' }
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
       ]
     },
     {
@@ -40,8 +40,8 @@ export class VideoLibraryComponent implements OnInit{
       dislikes: 0,
       views: 500,
       comments: [
-        { user: 'Ahmed', content: 'Interesting' },
-        { user: 'Youssef', content: 'Very helpful!' }
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
       ]
     },
     {
@@ -53,8 +53,8 @@ export class VideoLibraryComponent implements OnInit{
       dislikes: 0,
       views: 200,
       comments: [
-        { user: 'Moataz', content: 'Amazing!' },
-        { user: 'Ahmed', content: 'My kid loved it!' }
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
       ]
     },
     {
@@ -66,8 +66,8 @@ export class VideoLibraryComponent implements OnInit{
       dislikes: 0,
       views: 200,
       comments: [
-        { user: 'Moataz', content: 'Amazing!' },
-        { user: 'Ahmed', content: 'My kid loved it!' }
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
       ]
     },
     {
@@ -79,21 +79,21 @@ export class VideoLibraryComponent implements OnInit{
       dislikes: 0,
       views: 500,
       comments: [
-        { user: 'Ahmed', content: 'Interesting' },
-        { user: 'Moataz', content: 'Very helpful!' }
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
       ]
     },
     {
       id: 6,
       title: 'Science for Kids',
       url: 'https://www.w3schools.com/html/movie.mp4',
-      ageGroup: '6-9',
+      ageGroup: '10+',
       likes: 0,
       dislikes: 0,
       views: 500,
       comments: [
-        { user: 'Ahmed', content: 'Interesting' },
-        { user: 'Ali', content: 'Very helpful' }
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
       ]
     }
   ];

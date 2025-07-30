@@ -14,12 +14,16 @@ import { EditCategoryComponent } from './components/edit-category/edit-category.
 import { ReportComponent } from './components/report/report.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { ThankYouComponent } from './components/thank-you/thank-you.component';
+import { VideoDetailsComponent } from './components/video-details/video-details.component';
+import { VideoLibraryComponent } from './components/video-library/video-library.component';
+import { StoryLibraryComponent } from './components/story-library/story-library.component';
+import { StoryDetailsComponent } from './components/story-details/story-details.component';
+import { FavoritesComponent } from './favorites/favorites.component';
 
 export const routes: Routes = [
+  {path: '', redirectTo: 'login', pathMatch: 'full' },
   {path: 'login', component: LoginComponent },
   {path: 'register', component: RegisterComponent },
-  {path: '', redirectTo: 'login', pathMatch: 'full' },
-
   {path: 'videoManage', component: VideoManagementComponent },
   {path: 'videoManage/add', component: AddVideoComponent },
   {path: 'videoManage/edit', component: EditVideoComponent },
@@ -31,8 +35,13 @@ export const routes: Routes = [
   {path: 'add-category', component: AddCategoryComponent },
   {path: 'edit-category', component: EditCategoryComponent },
   {path:'report',component:ReportComponent},
-  {path: 'hero', component: HeroComponent},
+  { path: 'hero', component: HeroComponent },
 
+  { path: 'videos', component: VideoLibraryComponent },
+  { path: 'video/:id', component: VideoDetailsComponent },
+  { path: 'stories', component: StoryLibraryComponent },
+  { path: 'story/:id', component: StoryDetailsComponent },
+  { path: 'favorites', component: FavoritesComponent },
   {
     path: 'subscription',
     loadComponent: () =>

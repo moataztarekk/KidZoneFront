@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة المستخدمين - كيدزون</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="container-fluid">
+    <div class="row min-vh-100">
+      <!-- Sidebar -->
+      <div class="col-md-2">
+        <app-sidebar></app-sidebar>
+      </div>
+
+      <!-- User Management -->
+      <div class="col-md-10 p-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="fw-bold">إدارة المستخدمين</h2>
+
+        </div>
+
+        <h5 class="mb-4 ">المستخدمين</h5>
+
+        <div class="card mb-4 shadow-sm ">
+          <div class="user-container">
+            <table class="table text-center">
+              <thead  >
+                <tr >
+                  <th  class="userHeader">ID</th>
+                  <th  class="userHeader">الاسم الاول</th>
+                  <th  class="userHeader">الاسم الثاني</th>
+                  <th class="userHeader">العمر</th>
+                  <th  class="userHeader">البريد الاكتروني</th>
+                  <th class="userHeader">النوع</th>
+                  <th class="userHeader">الدور</th>
+                  <th class="userHeader"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let user of users; trackBy: trackById">
+                  <td>{{ user.id }}</td>
+                  <td>{{ user.firstName }}</td>
+                  <td>{{ user.lastName }}</td>
+                  <td>{{ user.age }}</td>
+                  <td>{{ user.email }}</td>
+                  <td>{{ user.gender }}</td>
+                  <td>{{ user.role }}</td>
+                  <td>
+                    <div class="d-flex flex-column gap-2">
+
+                      <button class="btn btn-outline btn-delete btn-sm" (click)="deleteUser(user)">حذف</button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة الفئات - كيدزون</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="container-fluid">
+    <div class="row min-vh-100">
+      <!-- Sidebar -->
+      <div class="col-md-2">
+        <app-sidebar></app-sidebar>
+      </div>
+
+      <!-- User Management -->
+      <div class="col-md-10 p-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="fw-bold">إدارة الفئات</h2>
+          <button (click)="addCategory()" class="btn btn-add">إضافة فئة</button>
+        </div>
+
+        <h5 class="mb-4 ">الفئات</h5>
+
+        <div class="card mb-4 shadow-sm ">
+          <div class="user-container d-flex justify-content-center">
+            <table class="table text-center align-items-center">
+              <thead>
+                <tr>
+                  <th class="categoriesHeader">ID</th>
+                  <th class="categoriesHeader">اسم الفئة</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let category of categories; trackBy: trackById">
+                  <td>{{ category.id }}</td>
+                  <td>{{ category.name }}</td>
+                  <td>
+                    <div class="d-flex  gap-2">
+                      <button (click)="updateCategory(category)" class="btn btn-outline btn-edit btn-sm">تعديل</button>
+                      <button class="btn btn-outline btn-delete btn-sm" (click)="deleteCategory(category)">حذف</button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

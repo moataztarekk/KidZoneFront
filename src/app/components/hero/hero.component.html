@@ -1,0 +1,52 @@
+<main class="main-content">
+  <div class="hero-image-container">
+    <img src="assets/images/kids-bg.jpg" alt="خلفية الأطفال" class="hero-image">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="welcome-text" >مرحباً بك </h1>
+
+      <div class="search-container">
+        <div class="search-box">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="ابحث واستكشف..."
+            [value]="searchQuery"
+            (input)="updateSearchQuery($event)"
+            (keypress)="onSearchKeyPress($event)">
+          <button class="search-btn" (click)="performSearch()">بحث</button>
+        </div>
+
+        <div class="filter-container">
+          <button class="filter-btn" [class.active]="currentFilter === 'all'" (click)="filterContent('all')">الكل</button>
+          <button class="filter-btn" [class.active]="currentFilter === 'religious'" (click)="filterContent('religious')">قصص دينية</button>
+          <button class="filter-btn" [class.active]="currentFilter === 'educational'" (click)="filterContent('educational')">تعليمية</button>
+          <button class="filter-btn" [class.active]="currentFilter === 'entertainment'" (click)="filterContent('entertainment')">ترفيهية</button>
+          <button class="filter-btn" [class.active]="currentFilter === 'stories'" (click)="filterContent('stories')">حكايات وقصص</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="results-section" [class.hidden]="!showResults">
+  <div class="results-grid">
+    <div
+      *ngFor="let item of filteredData"
+      class="result-card"
+      (click)="openContent(item.id)">
+      <div class="card-category">{{ item.categoryName }}</div>
+      <h3 class="card-title">{{ item.title }}</h3>
+      <p class="card-description">{{ item.description }}</p>
+      <div class="card-meta">
+        <span>العمر: {{ item.age }}</span>
+        <span>المدة: {{ item.duration }}</span>
+      </div>
+    </div>
+
+    <div *ngIf="filteredData.length === 0" class="result-card no-results">
+      <h3 class="card-title">لا توجد نتائج</h3>
+      <p class="card-description">لم نجد أي محتوى يطابق بحثك. جرب كلمات أخرى أو اختر فئة مختلفة.</p>
+    </div>
+  </div>
+</section>

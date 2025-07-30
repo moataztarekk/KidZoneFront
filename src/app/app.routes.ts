@@ -7,7 +7,12 @@ import { AddStoryComponent } from './components/add-story/add-story.component';
 import { EditStoryComponent } from './components/edit-story/edit-story.component';
 import { LoginComponent } from './components/auth/login/login.component';
 import { RegisterComponent } from './components/auth/register/register.component';
-
+import { UsersComponent } from './components/users/users.component';
+import { CategoryComponent } from './components/category/category.component';
+import { AddCategoryComponent } from './components/add-category/add-category.component';
+import { EditCategoryComponent } from './components/edit-category/edit-category.component';
+import { ReportComponent } from './components/report/report.component';
+import { HeroComponent } from './components/hero/hero.component';
 import { ThankYouComponent } from './components/thank-you/thank-you.component';
 
 export const routes: Routes = [
@@ -21,7 +26,12 @@ export const routes: Routes = [
   { path: 'storyManage', component: StoryManagementComponent },
   { path: 'storyManage/add', component: AddStoryComponent },
   { path: 'storyManage/edit', component: EditStoryComponent },
-
+  {path: 'users', component: UsersComponent },
+  {path: 'category', component: CategoryComponent },
+  { path: 'add-category', component: AddCategoryComponent },
+  {path: 'edit-category', component: EditCategoryComponent },
+  {path:'report',component:ReportComponent},
+  {path: 'hero', component: HeroComponent},
 
   {
     path: 'subscription',

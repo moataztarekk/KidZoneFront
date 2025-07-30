@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إضافة فئة جديدة - كيدزون</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="container-fluid">
+    <div class="row min-vh-100">
+      <!-- Sidebar -->
+      <div class="col-md-2">
+        <app-sidebar></app-sidebar>
+      </div>
+
+      <!-- User Management -->
+      <div class="col-md-10 p-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="fw-bold">التقارير</h2>
+
+        </div>
+
+
+        <div class="card mb-4 shadow-sm ">
+          <div class="user-container">
+            <div class="container mt-4">
+              <div class="row mb-5">
+                <div class="col-md-4">
+                  <h5 class="text-center">توزيع الأعمار</h5>
+                  <canvas id="ageChart"></canvas>
+                </div>
+                <div class="col-md-4">
+                  <h5 class="text-center">توزيع النوع</h5>
+                  <canvas id="genderChart"></canvas>
+                </div>
+                <div class="col-md-4">
+                  <h5 class="text-center">توزيع الدور</h5>
+                  <canvas id="roleChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

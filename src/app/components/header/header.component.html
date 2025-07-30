@@ -1,0 +1,40 @@
+<nav class="navbar">
+  <div class="container">
+    <!-- Logo Section -->
+    <a class="navbar-brand" routerLink="/">
+      <img src="assets/images/logo.png" alt="Website Logo">
+
+    </a>
+
+    <!-- Navigation Links -->
+    <div class="nav-links">
+      <a routerLink="/stories" routerLinkActive="active">
+        <i class="bi bi-book"></i>
+        <span>القصص</span>
+      </a>
+
+      <a routerLink="/videos" routerLinkActive="active">
+        <i class="bi bi-play-circle"></i>
+        <span>الفيديوهات</span>
+      </a>
+
+      <a routerLink="/favorites" routerLinkActive="active" class="favorites">
+        <i class="bi bi-heart"></i>
+        <span>المفضلة</span>
+      </a>
+    </div>
+
+    <!-- Auth Buttons -->
+    <div class="auth-buttons">
+      <a routerLink="/login" class="btn login-btn">
+        <i class="bi bi-box-arrow-in-right"></i>
+        <span>دخول</span>
+      </a>
+
+      <a routerLink="/register" class="btn register-btn">
+        <i class="bi bi-person-plus"></i>
+        <span>تسجيل</span>
+      </a>
+    </div>
+  </div>
+</nav>

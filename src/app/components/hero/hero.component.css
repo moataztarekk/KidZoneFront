@@ -71,18 +71,18 @@ body {
 }
 
 .search-btn {
-  background-color: #ff8c00;
+  background-color: #f4ce4e;
   color: white;
   border: none;
   padding: 10px 20px;
   border-radius: 20px;
   cursor: pointer;
   font-weight: bold;
-  transition: background 0.3s;
+  
 }
 
 .search-btn:hover {
-  background-color: #e67e00;
+  background-color:#f4ce4e;
 }
 
 /* Filter Buttons */
@@ -96,8 +96,8 @@ body {
 
 .filter-btn {
   background-color: #fff;
-  border: 2px solid #ff8c00;
-  color: #ff8c00;
+  border: 2px solid #f4ce4e;
+  color: #f4ce4e;
   padding: 8px 16px;
   border-radius: 20px;
   cursor: pointer;
@@ -106,7 +106,7 @@ body {
 
 .filter-btn.active,
 .filter-btn:hover {
-  background-color: #ff8c00;
+  background-color: #f4ce4e;
   color: white;
 }
 
@@ -140,7 +140,7 @@ body {
 
 .card-category {
   font-size: 14px;
-  color: #ff8c00;
+  color:#f4ce4e;
   margin-bottom: 8px;
 }
 
@@ -166,5 +166,6 @@ body {
 .no-results {
   text-align: center;
   background-color: #fff8f0;
-  border: 1px dashed #ffa726;
+  border: 1px dashed#f4ce4e;
 }
+

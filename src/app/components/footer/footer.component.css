@@ -1,9 +1,9 @@
 /* Footer Base */
 .kidszone-footer {
-    background-color: #222;
+    background-color:#f4ce4e;
     color: #fff;
     padding: 3rem 1rem 2rem;
-    direction: rtl; /* دعم اللغة العربية */
+    direction: rtl; 
     font-family: 'Cairo', sans-serif;
 }
 
@@ -45,7 +45,7 @@
     transition: transform 0.3s;
 }
 
-/* ✅ ألوان أيقونات التواصل الاجتماعي */
+
 .contact-icon .fa-facebook-f { color: #3b5998; }
 .contact-icon .fa-twitter { color: #1da1f2; }
 .contact-icon .fa-instagram { color: #e1306c; }
@@ -80,11 +80,11 @@
     margin-bottom: 1rem;
 }
 
-/* ✅ ألوان شعارات الدفع */
+
 .fa-cc-visa { color: #1a1f71; }
 .fa-cc-mastercard { color: #eb001b; }
 .fa-money-bill-wave { color: #28a745; }
-.fa-mobile-alt { color: #f00; } /* فودافون كاش */
+.fa-mobile-alt { color: #f00; } 
 .fa-cc-paypal { color: #003087; }
 .fa-cc-apple-pay { color: #000; }
 
@@ -101,7 +101,7 @@
     margin-bottom: 1rem;
 }
 .content-badge {
-    background-color: #444;
+    background-color:#28a745;
     color: #fff;
     padding: 0.4rem 0.7rem;
     border-radius: 1rem;
@@ -117,7 +117,7 @@
     color: #ccc;
 }
 .rating-badge {
-    background-color: #dc3545;
+    background-color:#28a745;
     color: white;
     width: 30px;
     height: 30px;

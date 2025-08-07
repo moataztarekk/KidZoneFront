@@ -1,6 +1,6 @@
 <div dir="rtl" class="d-flex align-items-center justify-content-center" style="min-height: 100vh; background-color: #f5f7fa; font-family: 'Cairo', sans-serif;">
   <div class="subscription-box w-100" style="max-width: 900px; background-color: #fff; padding: 40px; border-radius: 16px; box-shadow: 0 0 20px rgba(0,0,0,0.08);">
-    
+
     <!-- العنوان -->
     <h2 class="text-center form-title mb-5">اختر خطة الاشتراك المناسبة لطفلك</h2>
 
@@ -13,7 +13,7 @@
             استمتع بخطة <strong>{{ plan.name }}</strong> مقابل
             <strong>{{ plan.price }} جنيه</strong>. احصل على محتوى آمن وترفيهي مناسب لعمر طفلك.
           </p>
-          <button class="btn btn-yellow w-100" (click)="choosePlan(plan)">اشترك الآن</button>
+          <button class="btn btn-color w-100" [routerLink]="['/payment', plan.Id]"(click)="choosePlan(plan)">اشترك الآن</button>
         </div>
       </div>
     </div>

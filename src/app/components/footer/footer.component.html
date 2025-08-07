@@ -1,102 +1,74 @@
-<footer class="kidszone-footer" >
+<footer class="kids-footer text-white pt-5 pb-3" dir="rtl">
   <div class="container">
+    <div class="row g-4">
 
-    <!-- ✅ Newsletter Form -->
-    <form id="newsletterForm" class="newsletter-form mb-4">
-      <div class="row">
-        <div class="col-8">
-          <input
-            type="email"
-            class="form-control"
-            placeholder="أدخل بريدك الإلكتروني"
-            id="newsletterEmail"
-            name="email"
-            required>
-        </div>
-        <div class="col-4">
-          <button type="submit" class="btn btn-dark w-100 subscribe-btn">
-            اشترك
-          </button>
-        </div>
-      </div>
-    </form>
-
-    <!-- ✅ Main Footer Content -->
-    <div class="row footer-content">
-
-      <!-- ✅ About Us -->
-      <div class="col-md-4 footer-about">
-        <h5 class="footer-title">من نحن</h5>
-        <div class="footer-about-content">
-          <p>منصة كيدزون هي وجهة رائدة في مجال المحتوى التعليمي والترفيهي الآمن للأطفال.</p>
-          <p>نقدم بيئة رقمية آمنة حيث يمكن للأطفال التعلم والاستكشاف واللعب دون قلق.</p>
-          <p>مهمتنا هي تقديم محتوى عالي الجودة يساهم في تنمية مهارات الطفل المعرفية والإبداعية مع الحفاظ على قيمنا العربية والإسلامية.</p>
-        </div>
+      <!-- نبذة عن الموقع -->
+      <div class="col-md-4">
+        <h5 class="fw-bold mb-3">عن KidZone</h5>
+        <p class="small">
+          منصة تعليمية وترفيهية آمنة للأطفال تقدم قصصًا، فيديوهات تعليمية، ألعاب، وأنشطة تفاعلية مصممة خصيصًا لتنمية مهارات الأطفال.
+        </p>
       </div>
 
-      <!-- ✅ Contact Us -->
-      <div class="col-md-4 footer-contact">
-        <h5 class="footer-title">اتصل بنا</h5>
-        <div class="contact-icons mb-2">
-          <a href="mailto:info@kidszone.com" class="contact-icon" title="البريد الإلكتروني"><i class="fas fa-envelope"></i></a>
-          <a href="tel:+20123456789" class="contact-icon bi-phone" title="هاتف"></a>
-          <a href="#" class="contact-icon bi-facebook " title="فيسبوك"></a>
-          <a href="#" class="contact-icon bi-twitter" title="تويتر"></a>
-          <a href="#" class="contact-icon bi-instagram text-body" title="إنستجرام"></a>
-          <a href="#" class="contact-icon bi-youtube text-danger" title="يوتيوب"></a>
-          <a href="#" class="contact-icon bi-whatsapp text-success" title="واتساب"></a>
-        </div>
-        <div class="contact-info">
-          <div class="contact-item"><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</div>
-          <div class="contact-item"><i class="far fa-clock"></i> يوميًا من 9 صباحًا - 9 مساءً</div>
+      <!-- روابط التنقل -->
+      <div class="col-md-2">
+        <h6 class="fw-bold mb-3">روابط سريعة</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="#">الرئيسية</a></li>
+          <li><a href="#">القصص</a></li>
+          <li><a href="#">الفيديوهات</a></li>
+          <li><a href="#">الألعاب</a></li>
+          <li><a href="#">تواصل معنا</a></li>
+        </ul>
+      </div>
+
+      <!-- روابط مهمة -->
+      <div class="col-md-2">
+        <h6 class="fw-bold mb-3">روابط مهمة</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="#">من نحن</a></li>
+          <li><a href="#">الخصوصية</a></li>
+          <li><a href="#">الشروط والأحكام</a></li>
+          <li><a href="#">الأسئلة الشائعة</a></li>
+        </ul>
+      </div>
+
+      <!-- النشرة البريدية -->
+      <div class="col-md-4">
+        <h6 class="fw-bold mb-3">اشترك في النشرة البريدية</h6>
+        <form class="newsletter-form d-flex">
+          <input type="email" placeholder="بريدك الإلكتروني" class="form-control me-2 rounded" />
+          <button class="btn btn-subscribe">اشترك</button>
+        </form>
+
+        <div class="social-icons mt-4 d-flex gap-3">
+          <i class="fab fa-facebook-f social-icon"></i>
+          <i class="fab fa-youtube social-icon"></i>
+          <i class="fab fa-instagram social-icon"></i>
+          <i class="fab fa-tiktok social-icon"></i>
         </div>
       </div>
 
-      <!-- ✅ Payments & Badges -->
-      <div class="col-md-4 footer-payments">
-        <h5 class="footer-title">طرق الدفع</h5>
-        <div class="payment-methods mb-3">
-          <i class="fab fa-cc-visa" title="فيزا"></i>
-          <i class="fab fa-cc-mastercard" title="ماستركارد"></i>
-          <i class="fas fa-money-bill-wave" title="نقدي"></i>
-          <i class="fas fa-mobile-alt" title="فودافون كاش"></i>
-          <i class="fab fa-cc-paypal" title="باي بال"></i>
-          <i class="fab fa-cc-apple-pay" title="آبل باي"></i>
-        </div>
-
-        <h5 class="footer-title mt-3">أمان المحتوى</h5>
-        <div class="content-badges mb-2">
-          <span class="content-badge age-appropriate">مناسب للعمر</span>
-          <span class="content-badge  educational">تعليمي</span>
-          <span class="content-badge reviewed">محتوى مراجع</span>
-        </div>
-
-        <div class="age-rating">
-          <span class="rating-badge">3+</span>
-          <span>مناسب للأطفال فوق 3 سنوات</span>
-        </div>
-      </div>
     </div>
 
-    <!-- ✅ Footer Bottom -->
-    <div class="footer-bottom mt-4 pt-3 border-top">
-      <div class="row align-items-center">
+    <hr class="my-4 text-white-50">
 
-        <!-- الحقوق -->
-        <div class="col-md-6 footer-copyright">
-          <p class="copyright-text mb-1">&copy; 2025 منصة كيدزون. جميع الحقوق محفوظة.</p>
-          <p class="tagline mb-0">منصة آمنة وتعليمية وترفيهية للأطفال</p>
-        </div>
-
-        <!-- الروابط -->
-        <div class="col-md-6 footer-links d-flex flex-wrap justify-content-md-end justify-content-center gap-3 mt-3 mt-md-0">
-          <a href="/privacy">سياسة الخصوصية</a>
-          <a href="/terms">شروط الخدمة</a>
-          <a href="/cookies">سياسة ملفات الارتباط</a>
-          <a href="/child-safety">أمان الطفل</a>
-        </div>
+    <div class="row align-items-center">
+      <!-- معلومات التواصل -->
+      <div class="col-md-6 mb-3 mb-md-0">
+        <p class="small mb-1"><i class="fas fa-envelope me-2"></i> support kidzone.com</p>
+        <p class="small"><i class="fas fa-phone-alt me-2"></i> 011-1111-1111</p>
       </div>
-    </div>
 
+      <!-- روابط التطبيقات -->
+      <div class="col-md-6 text-md-end">
+        <p class="small fw-bold mb-2">حمّل التطبيق:</p>
+        <div class="social-icons mt-4 d-flex gap-3">
+          <i class="fab fa-google-play social-icon"></i>
+          <i class="fab fa-app-store social-icon"></i>
+        </div>
+    </div>
+    </div>
+    <p class="text-center small mt-4" dir="ltr">© 2025 KidZone - جميع الحقوق محفوظة</p>
   </div>
 </footer>

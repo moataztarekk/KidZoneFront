@@ -67,6 +67,136 @@ export class StoryLibraryComponent implements OnInit {
       ],
       isFavorite: false,
       },
+      {
+        id: 5,
+        title: 'E',
+        description: 'DDDDD',
+        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
+        ageGroup: '6-9',
+        imageUrl: 'https://pic.pnnet.dev/256x256',
+        comments: [
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
+      ],
+      isFavorite: false,
+      },
+      {
+        id: 6,
+        title: 'F',
+        description: 'DDDDD',
+        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
+        ageGroup: '6-9',
+        imageUrl: 'https://pic.pnnet.dev/256x256',
+        comments: [
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
+      ],
+      isFavorite: false,
+      },
+      {
+        id: 7,
+        title: 'G',
+        description: 'DDDDD',
+        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
+        ageGroup: '6-9',
+        imageUrl: 'https://pic.pnnet.dev/256x256',
+        comments: [
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
+      ],
+      isFavorite: false,
+      },
+      {
+        id: 8,
+        title: 'H',
+        description: 'DDDDD',
+        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
+        ageGroup: '6-9',
+        imageUrl: 'https://pic.pnnet.dev/256x256',
+        comments: [
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
+      ],
+      isFavorite: false,
+      },
+      {
+        id: 9,
+        title: 'I',
+        description: 'DDDDD',
+        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
+        ageGroup: '6-9',
+        imageUrl: 'https://pic.pnnet.dev/256x256',
+        comments: [
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
+      ],
+      isFavorite: false,
+      },
+      {
+        id: 10,
+        title: 'J',
+        description: 'DDDDD',
+        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
+        ageGroup: '6-9',
+        imageUrl: 'https://pic.pnnet.dev/256x256',
+        comments: [
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
+      ],
+      isFavorite: false,
+      },
+      {
+        id: 11,
+        title: 'K',
+        description: 'DDDDD',
+        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
+        ageGroup: '6-9',
+        imageUrl: 'https://pic.pnnet.dev/256x256',
+        comments: [
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
+      ],
+      isFavorite: false,
+      },
+      {
+        id: 12,
+        title: 'L',
+        description: 'DDDDD',
+        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
+        ageGroup: '6-9',
+        imageUrl: 'https://pic.pnnet.dev/256x256',
+        comments: [
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
+      ],
+      isFavorite: false,
+      },
+      {
+        id: 13,
+        title: 'M',
+        description: 'DDDDD',
+        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
+        ageGroup: '6-9',
+        imageUrl: 'https://pic.pnnet.dev/256x256',
+        comments: [
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
+      ],
+      isFavorite: false,
+      },
+      {
+        id: 14,
+        title: 'N',
+        description: 'DDDDD',
+        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
+        ageGroup: '6-9',
+        imageUrl: 'https://pic.pnnet.dev/256x256',
+        comments: [
+        { user: 'احمد', text: 'Great story!' },
+        { user: 'معتز', text: 'Very inspiring!' }
+      ],
+      isFavorite: false,
+      }
     ];
   filteredStories: IStory[] = [];
   constructor(private favoriteService: FavoriteService) {}

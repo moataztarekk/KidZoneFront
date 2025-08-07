@@ -1,4 +1,7 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 interface ContentItem {
   id: number;
   title: string;
@@ -11,7 +14,7 @@ interface ContentItem {
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [],
+  imports: [FormsModule,CommonModule,RouterModule],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.css'
 })

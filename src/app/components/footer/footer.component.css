@@ -1,157 +1,67 @@
-/* Footer Base */
-.kidszone-footer {
-    background-color:gray;
-    color: #fff;
-    padding: 3rem 1rem 2rem;
-    direction: rtl;
-    font-family: 'Cairo', sans-serif;
+.kids-footer {
+  background: linear-gradient(135deg, #296a78, #badbe2);
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
 }
 
-/* Newsletter Form */
-.newsletter-form {
-    margin-bottom: 2rem;
-}
-.newsletter-form input.form-control {
-    border-radius: 0.5rem;
-}
-.subscribe-btn {
-    border-radius: 0.5rem;
+.kids-footer h5, .kids-footer h6 {
+  color: black;
 }
 
-/* Footer Titles */
-.footer-title {
-    font-size: 1.2rem;
-    font-weight: bold;
-    margin-bottom: 1rem;
-    color: #f8f9fa;
+.footer-links li {
+  margin-bottom: 0.5rem;
 }
 
-/* Footer About */
-.footer-about-content p {
-    color: #ccc;
-    font-size: 0.95rem;
-    margin-bottom: 0.5rem;
+.footer-links a {
+  color: #e0f7fa;
+  text-decoration: none;
+  transition: color 0.3s;
 }
 
-/* Contact Icons */
-.contact-icons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    margin-bottom: 1rem;
-}
-.contact-icon {
-    font-size: 1.3rem;
-    transition: transform 0.3s;
+.footer-links a:hover {
+  background-color: #296a78;
+  padding: 10px;
+  border-radius:10px;
+  color: white;
 }
 
-
-.contact-icon .fa-facebook-f { color: #3b5998; }
-.contact-icon .fa-twitter { color: #1da1f2; }
-.contact-icon .fa-instagram { color: #e1306c; }
-.contact-icon .fa-youtube { color: #ff0000; }
-.contact-icon .fa-whatsapp { color: #25d366; }
-.contact-icon .fa-envelope { color: #dd4b39; }
-.contact-icon .fa-phone { color: #007bff; }
-
-.contact-icon:hover {
-    transform: scale(1.2);
+.newsletter-form input {
+  border: none;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
 }
 
-/* Contact Info */
-.contact-info {
-    font-size: 0.9rem;
-    color: #ccc;
-}
-.contact-item {
-    margin-bottom: 0.5rem;
-}
-.contact-item i {
-    margin-left: 0.5rem;
-    color: #bbb;
+.btn-subscribe {
+  background-color: #dcedc1;
+  color:black;
+  font-weight: bold;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  transition: background-color 0.3s;
 }
 
-/* Payment Methods */
-.payment-methods {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
+.btn-subscribe:hover {
+  background-color: #296a78;
+  color: white;
 }
 
-
-.fa-cc-visa { color: #1a1f71; }
-.fa-cc-mastercard { color: #eb001b; }
-.fa-money-bill-wave { color: #28a745; }
-.fa-mobile-alt { color: #f00; }
-.fa-cc-paypal { color: #003087; }
-.fa-cc-apple-pay { color: #000; }
-
-.payment-methods i:hover {
-    transform: scale(1.2);
-    transition: 0.3s;
+.social-icon {
+  font-size: 1.4rem;
+  color: #fff;
+  transition: transform 0.3s, color 0.3s;
+  cursor: pointer;
 }
 
-/* Content Badges */
-.content-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-}
-.content-badge {
-    background-color:#28a745;
-    color: #fff;
-    padding: 0.4rem 0.7rem;
-    border-radius: 1rem;
-    font-size: 0.8rem;
+.social-icon:hover {
+  transform: scale(1.2);
+  color: #ff80ab;
 }
 
-/* Age Rating */
-.age-rating {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9rem;
-    color: #ccc;
-}
-.rating-badge {
-    background-color:#28a745;
-    color: white;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
+.store-icon {
+  height: 40px;
+  transition: transform 0.3s;
 }
 
-/* footer-linkster Bottom */
-.footer-bottom {
-    border-top: 1px solid #444;
-    padding-top: 2rem;
-    margin-top: 2rem;
-}
-.footer-bottom p {
-    margin-bottom: 0.5rem;
-    color: #fff;
-}
-.tagline {
-    color: #6c757d;
-    font-size: 0.9rem;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .footer-content > div {
-        margin-bottom: 2rem;
-    }
-    .footer-title {
-        font-size: 1.1rem;
-    }
-    .payment-methods, .contact-icons {
-        justify-content: flex-start;
-    }
+.store-icon:hover {
+  transform: scale(1.05);
 }

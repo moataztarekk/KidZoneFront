@@ -33,3 +33,8 @@
   color: #1b5e20;
   transform: scale(1.03);
 }
+.logo-img {
+      width: 100px;
+      display: block;
+      margin: 0 auto 20px;
+    }

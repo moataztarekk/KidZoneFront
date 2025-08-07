@@ -12,9 +12,8 @@ import { Router, RouterModule } from '@angular/router';
 })
 export class SubscriptionComponent {
   plans = [
-    { name: 'الخطة الشهرية', price: 100 },
-    { name: 'الخطة الفصلية', price: 250 },
-    { name: 'الخطة السنوية', price: 900 }
+    { Id:1,name: 'الخطة الشهرية', price: 100 },
+    { Id:2,name: 'الخطة السنوية', price: 900 }
   ];
 
   constructor(private router: Router) {}

@@ -5,13 +5,13 @@ import { filter } from 'rxjs/operators';
 
 import { HeaderComponent } from './components/header/header.component';
 import { FooterComponent } from './components/footer/footer.component';
-import { SidebarComponent } from './components/sidebar/sidebar.component';
 
 import { VideoLibraryComponent } from "./components/video-library/video-library.component";
 import { VideoDetailsComponent } from "./components/video-details/video-details.component";
 import { StoryLibraryComponent } from "./components/story-library/story-library.component";
 import { StoryDetailsComponent } from './components/story-details/story-details.component';
 import { FavoritesComponent } from './favorites/favorites.component';
+import { SidebarComponent } from './components/sidebar/sidebar.component';
 
 @Component({
   selector: 'app-root',

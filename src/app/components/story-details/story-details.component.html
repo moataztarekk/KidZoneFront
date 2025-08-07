@@ -24,19 +24,19 @@
       <button
         class="btn btn-sm rounded-pill"
         [ngClass]="{
-          'btn-danger': story?.isFavorite,
-          'btn-outline-danger': !story?.isFavorite
+          'btn-danger': story.isFavorite,
+          'btn-outline-danger': !story.isFavorite
         }"
         (click)="toggleFavorite()"
       >
         <i
           class="bi me-1"
           [ngClass]="{
-            'bi-heart-fill': story?.isFavorite,
-            'bi-heart': !story?.isFavorite
+            'bi-heart-fill': story.isFavorite,
+            'bi-heart': !story.isFavorite
           }"
         ></i>
-        {{ story?.isFavorite ? 'إزالة من المفضلة' : 'أضف إلى المفضلة' }}
+        {{ story.isFavorite ? 'إزالة من المفضلة' : 'أضف إلى المفضلة' }}
       </button>
     </div>
 

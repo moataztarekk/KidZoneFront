@@ -95,6 +95,71 @@ export class VideoLibraryComponent implements OnInit{
         { user: 'احمد', content: 'Interesting' },
         { user: 'معتز', content: 'Very helpful' }
       ]
+    },
+    {
+      id: 7,
+      title: 'Learn Numbers',
+      url: 'https://www.w3schools.com/html/mov_bbb.mp4',
+      ageGroup: '3-5',
+      likes: 0,
+      dislikes: 0,
+      views: 200,
+      comments: [
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
+      ]
+    },
+    {
+      id: 8,
+      title: 'Learn Numbers',
+      url: 'https://www.w3schools.com/html/mov_bbb.mp4',
+      ageGroup: '3-5',
+      likes: 0,
+      dislikes: 0,
+      views: 200,
+      comments: [
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
+      ]
+    },
+    {
+      id: 9,
+      title: 'Learn Numbers',
+      url: 'https://www.w3schools.com/html/mov_bbb.mp4',
+      ageGroup: '3-5',
+      likes: 0,
+      dislikes: 0,
+      views: 200,
+      comments: [
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
+      ]
+    },
+    {
+      id: 10,
+      title: 'Learn Numbers',
+      url: 'https://www.w3schools.com/html/mov_bbb.mp4',
+      ageGroup: '3-5',
+      likes: 0,
+      dislikes: 0,
+      views: 200,
+      comments: [
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
+      ]
+    },
+    {
+      id: 11,
+      title: 'Learn Numbers',
+      url: 'https://www.w3schools.com/html/mov_bbb.mp4',
+      ageGroup: '3-5',
+      likes: 0,
+      dislikes: 0,
+      views: 200,
+      comments: [
+        { user: 'احمد', content: 'Interesting' },
+        { user: 'معتز', content: 'Very helpful' }
+      ]
     }
   ];
   constructor(private favoriteService: FavoriteService) {}

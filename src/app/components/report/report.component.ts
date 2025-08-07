@@ -2,7 +2,6 @@ import { Component, AfterViewInit } from '@angular/core';
 import Chart from 'chart.js/auto';
 import { SidebarComponent } from '../sidebar/sidebar.component';
 
-
 @Component({
   selector: 'app-report',
   standalone: true,

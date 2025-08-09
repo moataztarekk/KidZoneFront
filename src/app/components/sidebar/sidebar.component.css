@@ -4,37 +4,47 @@
   position: sticky;
   top: 0;
   overflow-y: auto;
-  background-color: #dcedc1;
+  background-color: #fcf40236; /* نفس خلفية الصفحة */
   padding-top: 30px;
-  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
+  box-shadow: 4px 0 15px rgba(224, 184, 0, 0.3); /* ظل ذهبي */
   text-align: right;
+  border-radius: 0 16px 16px 0;
 }
 
 .sidebar h4 {
-  font-weight: bold;
-  font-size: 1.4rem;
-  color: #2e7d32;
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: #e0b800; /* ذهبي */
+  margin-bottom: 1rem;
+  text-align: center;
+  font-family: 'Comic Sans MS', cursive;
+  text-shadow: 0 0 5px #f3f704;
 }
 
 .sidebar a {
   display: block;
   padding: 12px 20px;
   text-decoration: none;
-  color: #2e7d32;
-  font-weight: 600;
-  margin-bottom: 8px;
-  border-radius: 8px;
-  transition: background-color 0.3s, transform 0.2s;
+  color: #296a78; /* أزرق */
+  font-weight: 700;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  font-family: 'Cairo', sans-serif;
 }
 
 .sidebar a:hover,
 .sidebar a.active {
-  background-color: #a8e6cf;
-  color: #1b5e20;
-  transform: scale(1.03);
+  background: linear-gradient(to right, #e0b800, #f3f704);
+  color: #000;
+  box-shadow: 0 0 12px #f3f704;
+  transform: scale(1.05);
 }
+
 .logo-img {
-      width: 100px;
-      display: block;
-      margin: 0 auto 20px;
-    }
+  width: 120px;
+  display: block;
+  margin: 0 auto 25px;
+  filter: drop-shadow(0 0 4px #e0b800);
+  border-radius: 12px;
+}

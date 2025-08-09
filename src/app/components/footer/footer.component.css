@@ -1,67 +1,43 @@
 .kids-footer {
-  background: linear-gradient(135deg, #296a78, #badbe2);
+  background: linear-gradient(to right, #6c4a01, #9d6c02); /* أصفر وبرتقالي غامق */
   color: #fff;
   font-family: 'Cairo', sans-serif;
 }
 
-.kids-footer h5, .kids-footer h6 {
-  color: black;
+.kids-footer h5,
+.kids-footer h6 {
+  font-weight: 700;
 }
 
-.footer-links li {
-  margin-bottom: 0.5rem;
-}
-
-.footer-links a {
-  color: #e0f7fa;
+.kids-footer .footer-links a {
+  color: #fff;
   text-decoration: none;
-  transition: color 0.3s;
+  transition: color 0.3s ease;
 }
 
-.footer-links a:hover {
-  background-color: #296a78;
-  padding: 10px;
-  border-radius:10px;
-  color: white;
+.kids-footer .footer-links a:hover {
+  color: #ffe066; /* لون أفتح عند المرور */
 }
 
-.newsletter-form input {
-  border: none;
-  padding: 0.6rem 1rem;
-  font-size: 1rem;
-}
-
-.btn-subscribe {
-  background-color: #dcedc1;
-  color:black;
+.kids-footer .btn-subscribe {
+  background-color: #fff;
+  color: #cc8a00;
   font-weight: bold;
   border: none;
-  padding: 0.6rem 1.2rem;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s ease;
 }
 
-.btn-subscribe:hover {
-  background-color: #296a78;
-  color: white;
+.kids-footer .btn-subscribe:hover {
+  background-color: #ffe066;
 }
 
-.social-icon {
-  font-size: 1.4rem;
-  color: #fff;
-  transition: transform 0.3s, color 0.3s;
+.kids-footer .social-icon {
+  font-size: 20px;
   cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
-.social-icon:hover {
+.kids-footer .social-icon:hover {
   transform: scale(1.2);
-  color: #ff80ab;
-}
-
-.store-icon {
-  height: 40px;
-  transition: transform 0.3s;
-}
-
-.store-icon:hover {
-  transform: scale(1.05);
+  color: #ffe066;
 }

@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تسجيل حساب جديد</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسجيل حساب جديد - KidZone</title>
 
   <!-- Bootstrap RTL -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
@@ -14,121 +14,145 @@
   <style>
     body {
       font-family: 'Cairo', sans-serif;
-      background-color: transparent;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
     }
-
-    .register-box {
+    .background-img {
       width: 100%;
+      height: 100vh;
+      object-fit: cover;
+    }
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(24, 20, 0, 0.52);
+      z-index: 1;
+    }
+    .register-container {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
       max-width: 420px;
-      background-color: #ffffff;
-      padding: 30px;
+      width: 100%;
+      padding: 2rem;
+      z-index: 2;
+    }
+    .register-box {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 16px;
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+      padding: 2rem;
     }
-
-    .logo-img {
-      width: 100px;
+    .register-logo {
+      max-width: 150px;
       display: block;
-      margin: 0 auto 20px;
+      margin: 0 auto 1.5rem auto;
     }
-
-    .form-title {
-      text-align: center;
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 30px;
-      color: #333;
-    }
-
-    .btn-yellow {
-      background-color: #f4ce4e;
-      color: #000;
-      border: none;
-      transition: 0.3s;
+    .form-label {
+      color: white;
       font-weight: 600;
     }
-
-    .btn-yellow:hover {
-      background-color: #e7be3a;
-    }
-
     .form-control,
     .form-select {
-      background-color: #f5f7fa;
-      border: 1px solid #ddd;
+      background: #fff;
+      border: none;
       border-radius: 8px;
       padding: 10px 14px;
       transition: border-color 0.3s, box-shadow 0.3s;
     }
-
     .form-control:focus,
     .form-select:focus {
       border-color: #f4ce4e;
       box-shadow: 0 0 0 0.2rem rgba(244, 206, 78, 0.25);
       background-color: #fff;
+      outline: none;
     }
-
-    .form-label {
+    .btn-register {
+      background: linear-gradient(to right, #e0b800, #f3f704);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: background 0.3s ease;
+    }
+    .btn-register:hover {
+      background: linear-gradient(to right, #f3f704, #e0b800);
+      color: #000;
+    }
+    .text-link {
+      color: #f3f704;
       font-weight: 600;
-      color: #444;
-    }
-
-    a.form-label {
-      color: #f4ce4e;
       text-decoration: none;
-      font-weight: 600;
     }
-
-    a.form-label:hover {
+    .text-link:hover {
       text-decoration: underline;
+    }
+    .text-white-center {
+      color: white;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .text-danger {
+      margin-top: 0.5rem;
+      text-align: center;
     }
   </style>
 </head>
 <body>
 
-  <div class="register-box">
-    <!-- Logo -->
-    <img src="assets/logo.png" alt="Logo" class="logo-img">
+  <div style="position: relative; height: 100vh; width: 100vw;">
+    <!-- الخلفية -->
+    <img src="../../../assets/2.png" alt="خلفية الأطفال" class="background-img" />
 
-    <!-- Title -->
-    <div class="form-title">تسجيل حساب جديد</div>
+    <!-- الأوفرلاي -->
+    <div class="overlay"></div>
 
-    <!-- Angular Form -->
-    <form (ngSubmit)="register()">
-      <div class="mb-3">
-        <label class="form-label">الاسم الكامل</label>
-        <input type="text" [(ngModel)]="fullName" name="fullName" class="form-control" placeholder="أدخل اسمك بالكامل" required />
+    <!-- صندوق تسجيل الحساب على الشمال -->
+    <div class="register-container">
+      <div class="register-box">
+        <!-- اللوجو -->
+        <img src="../../../assets/logo.png" alt="شعار KidZone" class="register-logo" />
+
+        <h2 class="text-white text-center mb-4 fw-bold">تسجيل حساب جديد</h2>
+
+        <form (ngSubmit)="register()">
+          <div class="mb-3">
+            <label for="fullName" class="form-label">الاسم الكامل</label>
+            <input type="text" id="fullName" [(ngModel)]="fullName" name="fullName" class="form-control" placeholder="أدخل اسمك بالكامل" required />
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">البريد الإلكتروني</label>
+            <input type="email" id="email" [(ngModel)]="email" name="email" class="form-control" placeholder="example@email.com" required />
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">كلمة المرور</label>
+            <input type="password" id="password" [(ngModel)]="password" name="password" class="form-control" placeholder="********" required />
+          </div>
+
+          <div class="mb-3">
+            <label for="role" class="form-label">الدور (Role)</label>
+            <select id="role" [(ngModel)]="role" name="role" class="form-select" disabled [value]="'Parent'">
+              <option value="Parent">ولي أمر</option>
+              <option value="Admin">مدير</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-register w-100">سجل الآن</button>
+
+          <p class="text-danger" *ngIf="errorMessage">{{ errorMessage }}</p>
+        </form>
+
+        <!-- رابط تسجيل الدخول -->
+        <div class="text-white-center">
+          لديك حساب بالفعل؟ <a routerLink="/login" class="text-link">تسجيل الدخول</a>
+        </div>
       </div>
-
-      <div class="mb-3">
-        <label class="form-label">البريد الإلكتروني</label>
-        <input type="email" [(ngModel)]="email" name="email" class="form-control" placeholder="example@email.com" required />
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label">كلمة المرور</label>
-        <input type="password" [(ngModel)]="password" name="password" class="form-control" placeholder="********" required />
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label">الدور (Role)</label>
-        <select [(ngModel)]="role" name="role" class="form-select" disabled [value]="'Parent'">
-          <option value="Parent">ولي أمر</option>
-          <option value="Admin">مدير</option>
-        </select>
-      </div>
-
-      <button type="submit" class="btn btn-yellow w-100">سجل الآن</button>
-      <p class="text-danger mt-2 text-center" *ngIf="errorMessage">{{ errorMessage }}</p>
-    </form>
-
-    <!-- Link to Login -->
-    <div class="text-center mt-3">
-      <span>لديك حساب بالفعل؟ <a routerLink="/login" class="form-label">تسجيل الدخول</a></span>
     </div>
   </div>
 

@@ -1,6 +1,6 @@
 html,
 body {
-  background-color: #f5fbef;
+  background-color: #ffffff;
   font-family: "Cairo", sans-serif;
   direction: rtl;
   text-align: right;
@@ -8,7 +8,7 @@ body {
 
 h2,
 h5 {
-  color: #33691e;
+  color: #ffc401;
 }
 
 .card {
@@ -31,7 +31,7 @@ h5 {
 .card-title {
   font-size: 1.2rem;
   font-weight: bold;
-  color: #2e7d32;
+  color: #ffc401;
 }
 
 .text-muted {
@@ -41,7 +41,7 @@ h5 {
 
 /* Buttons */
 .btn-add {
-  background: #81c784;
+  background: #ffc401;
   color: #fff;
   padding: 10px 20px;
   font-weight: bold;
@@ -51,19 +51,19 @@ h5 {
 }
 
 .btn-add:hover {
-  background: #66bb6a;
+  background: #ffc401;
 }
 
 .btn-edit {
-  border: 2px solid #aed581;
-  color: #558b2f;
+  border: 2px solid #ffc401;
+  color: #ffc401;
   font-weight: bold;
   border-radius: 8px;
   transition: all 0.2s;
 }
 
 .btn-edit:hover {
-  background: #aed581;
+  background: #d5d281;
   color: white;
 }
 

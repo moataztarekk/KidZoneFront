@@ -1,20 +1,175 @@
-<div class="container mt-5 mb-5 " dir="rtl">
-  <h2
-    class="mb-4 text-center fw-bold"
-    style="font-family: 'Comic Sans MS', cursive; color: #296a78;"
-  >
-    فيديوهات
-  </h2>
+<style>
+  .container {
+    font-family: 'Cairo', sans-serif;
+    max-width: 1200px;
+    margin: 3rem auto;
+    background: rgba(255 255 255 / 0.75);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 0 20px rgba(224, 184, 0, 0.3);
+    color: #1a3a3a;
+  }
 
-  <!-- Filter by age group-->
+  h2 {
+    font-family: 'Comic Sans MS', cursive;
+    color: #e0b800;
+    font-weight: 900;
+    font-size: 2.8rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 5px #f3f704;
+  }
+
+  label {
+    font-weight: 700;
+    color: #296a78;
+  }
+
+  select.form-select {
+    border-radius: 50px;
+    border: 2px solid #f3f704;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    color: #1a3a3a;
+    transition: border-color 0.3s ease;
+  }
+  select.form-select:focus {
+    border-color: #e0b800;
+    outline: none;
+    box-shadow: 0 0 10px #f3f704;
+  }
+
+  /* Flexbox row */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  /* 3 items per row */
+  .col-md-4 {
+    flex: 1 1 calc(33.333% - 1rem);
+    max-width: calc(33.333% - 1rem);
+    display: flex;
+  }
+
+  /* Card styling */
+  .card {
+    background: rgba(24, 20, 0, 0.08);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(224, 184, 0, 0.4);
+    border: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .card a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card video {
+    border-bottom: 2px solid #f3f704;
+    border-radius: 16px 16px 0 0;
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+    box-shadow: 0 0 15px rgba(224, 184, 0, 0.7);
+  }
+
+  .card-body {
+    padding: 1rem 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .card-title {
+    font-weight: 900;
+    font-size: 1.25rem;
+    color: #e0b800;
+    margin-bottom: 0.5rem;
+    font-family: 'Comic Sans MS', cursive;
+    text-shadow: 0 0 5px #f3f704;
+  }
+
+  .card-text {
+    color: #296a78;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  .btn-outline-primary {
+    border-radius: 50px;
+    border: 2px solid #e0b800;
+    color: #e0b800;
+    font-weight: 700;
+    padding: 0.35rem 1.2rem;
+    transition: background 0.3s ease, color 0.3s ease;
+    box-shadow: 0 0 8px #f3f704;
+  }
+  .btn-outline-primary:hover {
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    color: #000;
+    box-shadow: 0 0 15px #f3f704;
+  }
+
+  button.btn-sm.rounded-pill {
+    border-radius: 50px;
+    font-weight: 700;
+    padding: 0.35rem 1rem;
+    border: 2px solid #f7c204;
+    color: #f7c204;
+    background: transparent;
+    cursor: pointer;
+    box-shadow: 0 0 8px #f3f704;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  button.btn-sm.rounded-pill:hover {
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    color: #000;
+    box-shadow: 0 0 15px #f3f704;
+  }
+
+  button.btn-danger {
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    color: #000;
+    border: none;
+    box-shadow: 0 0 10px #f3f704;
+  }
+
+  /* Responsive for small screens */
+  @media (max-width: 767px) {
+    .row {
+      gap: 1rem;
+    }
+    .col-md-4 {
+      flex: 1 1 100%;
+      max-width: 100%;
+    }
+    .container {
+      margin: 1rem;
+      padding: 1rem;
+    }
+  }
+</style>
+
+<div class="container" dir="rtl">
+  <h2>فيديوهات</h2>
+
+  <!-- Filter by age group -->
   <div class="row mb-5 justify-content-center">
     <div class="col-md-5">
-      <label for="ageGroup" class="form-label fw-bold text-secondary">
-        الفلترة حسب الفئة العمرية:
-      </label>
+      <label for="ageGroup">الفلترة حسب الفئة العمرية:</label>
       <select
         id="ageGroup"
-        class="form-select border-dark-subtle rounded-pill"
+        class="form-select"
         [(ngModel)]="selectedAgeGroup"
         (change)="filterVideos()"
       >
@@ -26,22 +181,21 @@
     </div>
   </div>
 
-  <!-- video show -->
+  <!-- Videos grid -->
   <div class="row">
     <div class="col-md-4 mb-4" *ngFor="let video of filteredVideos">
-      <div class="card h-100 shadow-lg border-0 rounded-4 bg-light">
-        <a [routerLink]="['/video', video.id]" class="text-decoration-none">
+      <div class="card h-100">
+        <a [routerLink]="['/video', video.id]">
           <video
             [src]="video.url"
-            class="card-img-top rounded-top-4"
             muted
             preload="metadata"
-            style="height: 200px; object-fit: cover;"
+            class="card-img-top"
           ></video>
         </a>
-        <div class="card-body text-center d-flex flex-column">
-          <h5 class="card-title fw-bold" style="color: #296a78;">{{ video.title }}</h5>
-          <p class="card-text text-muted">الفئة العمرية: {{ video.ageGroup }}</p>
+        <div class="card-body">
+          <h5 class="card-title">{{ video.title }}</h5>
+          <p class="card-text">الفئة العمرية: {{ video.ageGroup }}</p>
 
           <div class="mt-auto d-flex justify-content-center gap-2">
             <a
@@ -51,9 +205,9 @@
               ▶️ مشاهدة الآن
             </a>
 
-            <!--Fav btn-->
+            <!-- Fav btn -->
             <button
-              class="btn btn-sm rounded-pill"
+              class="btn-sm rounded-pill"
               [ngClass]="{
                 'btn-danger': isFavorite(video.id),
                 'btn-outline-danger': !isFavorite(video.id)

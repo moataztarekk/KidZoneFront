@@ -3,7 +3,7 @@
 }
 html,
 body {
-  background-color: #f5fbef;
+  background-color: #ffffff;
   font-family: "Cairo", sans-serif;
   direction: rtl;
   text-align: right;
@@ -11,7 +11,7 @@ body {
 
 h2,
 h5,.userHeader {
-  color: #33691e;
+  color: #ffc401;
 }
 
 .card {
@@ -34,7 +34,7 @@ h5,.userHeader {
 .card-title {
   font-size: 1.2rem;
   font-weight: bold;
-  color: #2e7d32;
+  color: #ffc401;
 }
 
 .text-muted {

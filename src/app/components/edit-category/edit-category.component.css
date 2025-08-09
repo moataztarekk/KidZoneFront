@@ -3,14 +3,14 @@
 }
 html,
 body {
-  background-color: #f5fbef;
+  background-color: #ffffff;
   font-family: "Cairo", sans-serif;
   direction: rtl;
   text-align: right;
 }
 
 h2,h5,#nameL {
-  color: #33691e;
+  color: #ffc401;
 }
 
 .card {
@@ -33,7 +33,7 @@ h2,h5,#nameL {
 .card-title {
   font-size: 1.2rem;
   font-weight: bold;
-  color: #2e7d32;
+  color: #ffc401;
 }
 
 .text-muted {
@@ -45,7 +45,7 @@ h2,h5,#nameL {
 
 
 .btn-success {
-  background: #81c784;
+  background: #ffc401;
   color: #fff;
   font-weight: bold;
   border-radius: 10px;
@@ -56,12 +56,12 @@ h2,h5,#nameL {
 }
 
 .btn-success:hover {
-  background: #66bb6a;
+  background: #ffc401;
 }
 
 .btn-secondary {
   background: #f0f4c3;
-  color: #558b2f;
+  color: #ffc401;
   font-weight: bold;
   border-radius: 10px;
   padding: 10px 24px;

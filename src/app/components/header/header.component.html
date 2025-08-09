@@ -1,44 +1,55 @@
-<nav class="navbar">
-  <div class="container">
-    <!-- Logo Section -->
+<!-- Navbar Component -->
+<nav class="navbar navbar-expand-lg navbar-light py-1 px-3"
+  dir="rtl"
+  style="
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    padding: 6px 16px;
+    background: linear-gradient(to right, #e0b800, #f3f704);
+  "
+>
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+
+    <!-- Logo Only -->
     <a class="navbar-brand" routerLink="/home">
-      <img src="../../../assets/logo.png" alt="Website Logo" >
+      <img src="assets/logo.png" alt="Logo" style="height: 50px;">
     </a>
 
-    <!-- Navigation Links -->
-    <div class="nav-links">
-      <a routerLink="/stories" routerLinkActive="active">
-        <i class="bi bi-book"></i>
-        <span>القصص</span>
-      </a>
-
-      <a routerLink="/videos" routerLinkActive="active">
-        <i class="bi bi-play-circle"></i>
-        <span>الفيديوهات</span>
-      </a>
-
-      <a routerLink="/favorites" routerLinkActive="active" class="favorites">
-        <i class="bi bi-heart"></i>
-        <span>المفضلة</span>
-      </a>
-      <a routerLink="/subscription" routerLinkActive="active">
-        <i class="fas fa-bell"></i>
-        <span>الاشتراكات</span>
-      </a>
+    <!-- Navigation Links Centered -->
+    <div class="collapse navbar-collapse justify-content-center" id="navbarContent">
+      <div class="navbar-nav gap-4">
+        <a routerLink="/subscription" routerLinkActive="active"
+          class="nav-link text-dark d-flex align-items-center gap-1 fw-bold">
+          <i class="fas fa-bell"></i>
+          <span>الاشتراكات</span>
+        </a>
+        <a routerLink="/stories" routerLinkActive="active"
+          class="nav-link text-dark d-flex align-items-center gap-1 fw-bold">
+          <i class="bi bi-book"></i>
+          <span>القصص</span>
+        </a>
+        <a routerLink="/videos" routerLinkActive="active"
+          class="nav-link text-dark d-flex align-items-center gap-1 fw-bold">
+          <i class="bi bi-play-circle"></i>
+          <span>الفيديوهات</span>
+        </a>
+        <a routerLink="/favorites" routerLinkActive="active"
+          class="nav-link text-dark d-flex align-items-center gap-1 fw-bold">
+          <i class="bi bi-heart"></i>
+          <span>المفضلة</span>
+        </a>
+      </div>
     </div>
 
     <!-- Auth Buttons -->
-    <div class="auth-buttons">
-      <a routerLink="/login" class="btn login-btn">
-        <i class="bi bi-box-arrow-in-right"></i>
-        <span>دخول</span>
+    <div class="d-flex gap-2 mt-2 mt-lg-0">
+      <a routerLink="/login" class="btn btn-outline-dark rounded-pill px-3 fw-bold">
+        <i class="bi bi-box-arrow-in-right ms-1"></i> دخول
       </a>
-
-      <a routerLink="/register" class="btn register-btn">
-        <i class="bi bi-person-plus"></i>
-        <span>تسجيل</span>
+      <a routerLink="/register" class="btn btn-dark rounded-pill px-3 text-white fw-bold">
+        <i class="bi bi-person-plus ms-1"></i> تسجيل
       </a>
     </div>
+
   </div>
 </nav>
-

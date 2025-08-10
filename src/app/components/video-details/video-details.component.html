@@ -152,17 +152,23 @@
 </style>
 
 <div *ngIf="video" class="video-container" dir="rtl">
+
   <h2 class="video-title">{{ video.title }}</h2>
 
-  <video
-    [src]="video.url"
-    controls
-    class="video-player"
-  ></video>
+  <div class="mb-4 text-center">
+          <video
+            [src]="video.url"
+            controls
+            preload="metadata"
+            class="card-img-top object-fit-cover"
+            style="height: 180px; width: 100%;"
+          ></video>  </div>
 
   <div class="video-info">
-    <p><strong>الفئة العمرية:</strong> {{ video.ageGroup }}</p>
-    <p><strong>عدد المشاهدات:</strong> {{ video.views }}</p>
+    <p><strong>الوصف:</strong> {{ video.description }}</p>
+    <p><strong>النوع:</strong> {{ video.contentType }}</p>
+    <p *ngIf="video.duration"><strong>المدة:</strong> {{ video.duration }}</p>
+    <p *ngIf="video.categories && video.categories.length"><strong>التصنيفات:</strong> {{ video.categories.join(', ') }}</p>
   </div>
 
   <div class="text-center mb-4">
@@ -185,6 +191,7 @@
     </button>
   </div>
 
+
   <div class="d-flex justify-content-center gap-4 mb-4">
     <button
       class="btn-like"
@@ -194,7 +201,7 @@
       }"
       (click)="like()"
     >
-      👍 إعجاب ({{ video.likes }})
+      👍 إعجاب ({{ video.likes || 0 }})
     </button>
 
     <button
@@ -205,7 +212,7 @@
       }"
       (click)="dislike()"
     >
-      👎 عدم إعجاب ({{ video.dislikes }})
+      👎 عدم إعجاب ({{ video.dislikes || 0 }})
     </button>
   </div>
 

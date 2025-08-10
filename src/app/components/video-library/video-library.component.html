@@ -163,43 +163,44 @@
 <div class="container" dir="rtl">
   <h2>فيديوهات</h2>
 
-  <!-- Filter by age group -->
+  <!-- Filter by category -->
   <div class="row mb-5 justify-content-center">
     <div class="col-md-5">
-      <label for="ageGroup">الفلترة حسب الفئة العمرية:</label>
+      <label for="categorySelect">الفلترة حسب التصنيف:</label>
       <select
-        id="ageGroup"
+        id="categorySelect"
         class="form-select"
-        [(ngModel)]="selectedAgeGroup"
+        [(ngModel)]="selectedCategory"
         (change)="filterVideos()"
       >
-        <option value="">كل الأعمار</option>
-        <option value="3-5">من 3 إلى 5 سنوات</option>
-        <option value="6-9">من 6 إلى 9 سنوات</option>
-        <option value="10+">10 سنوات فأكثر</option>
+        <option value="">كل التصنيفات</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
       </select>
     </div>
   </div>
-
+ال
   <!-- Videos grid -->
   <div class="row">
     <div class="col-md-4 mb-4" *ngFor="let video of filteredVideos">
       <div class="card h-100">
-        <a [routerLink]="['/video', video.id]">
+        <ng-container *ngIf="video.url">
           <video
             [src]="video.url"
-            muted
+            controls
             preload="metadata"
-            class="card-img-top"
+            class="card-img-top object-fit-cover"
+            style="height: 180px; width: 100%;"
           ></video>
-        </a>
+                </ng-container>
         <div class="card-body">
           <h5 class="card-title">{{ video.title }}</h5>
-          <p class="card-text">الفئة العمرية: {{ video.ageGroup }}</p>
+          <p class="card-text" *ngIf="video.description">{{ video.description }}</p>
+          <p class="card-text" *ngIf="video.duration"><strong>المدة:</strong> {{ video.duration }}</p>
+          <p class="card-text" *ngIf="video.categories && video.categories.length"><strong>التصنيفات:</strong> {{ video.categories.join(', ') }}</p>
 
           <div class="mt-auto d-flex justify-content-center gap-2">
             <a
-              [routerLink]="['/video', video.id]"
+              [routerLink]="['/video', video.contentID]"
               class="btn btn-outline-primary btn-sm rounded-pill"
             >
               ▶️ مشاهدة الآن
@@ -209,8 +210,8 @@
             <button
               class="btn-sm rounded-pill"
               [ngClass]="{
-                'btn-danger': isFavorite(video.id),
-                'btn-outline-danger': !isFavorite(video.id)
+                'btn-danger': isFavorite(video.contentID),
+                'btn-outline-danger': !isFavorite(video.contentID)
               }"
               (click)="toggleFavorite(video)"
               aria-label="إضافة إلى المفضلة"
@@ -218,8 +219,8 @@
               <i
                 class="bi"
                 [ngClass]="{
-                  'bi-heart-fill': isFavorite(video.id),
-                  'bi-heart': !isFavorite(video.id)
+                  'bi-heart-fill': isFavorite(video.contentID),
+                  'bi-heart': !isFavorite(video.contentID)
                 }"
               ></i>
             </button>

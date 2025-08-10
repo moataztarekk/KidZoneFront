@@ -1,108 +1,87 @@
+
+
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { IStory } from '../../Models/istory';
+import { StoryService } from '../../services/story.service';
+import { IComment } from '../../Models/icomment';
+import { HttpClient } from '@angular/common/http';
 import { FavoriteService } from '../../services/favorites.service';
 
 
 @Component({
   selector: 'app-story-details',
   standalone: true,
-  imports: [FormsModule,CommonModule,RouterModule],
+  imports: [FormsModule, CommonModule, RouterModule],
   templateUrl: './story-details.component.html',
   styleUrl: './story-details.component.css'
 })
+
 export class StoryDetailsComponent implements OnInit {
-  storyId: number = 0;
   story?: IStory;
-  newComment: string = '';
-  username: string = 'معتز';
+  isFav: boolean = false;
+  favoriteIds = new Set<number>();
+  stories: IStory[] = [];
+  comments: IComment[] = [];
+  commentText: string = '';
+  isSubmitting: boolean = false;
+  errorMessage: string = '';
   likes: number = 0;
   dislikes: number = 0;
   selectedLike: 'like' | 'dislike' | null = null;
+  private apiBaseUrl = 'http://kidzone.runasp.net/api/Feedback';
 
-  stories: IStory[] = [
-      {
-        id: 1,
-        title: 'A',
-        description: 'AAAAAA',
-        content: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
-        ageGroup: '6-9',
-      imageUrl: 'https://pic.pnnet.dev/256x256',
-        comments: [
-        { user: 'احمد', text: 'مفيد' },
-        { user: 'معتز', text: 'مفيد جدا' }
-      ],
-      isFavorite: false,
-      },
-      {
-        id: 2,
-        title: 'B',
-        description: 'BBBBBB',
-        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
-        ageGroup: '10+',
-        imageUrl: 'https://pic.pnnet.dev/256x256',
-        comments: [
-        { user: 'احمد', text: 'مفيد' },
-        { user: 'معتز', text: 'مفيد جدا' }
-      ],
-      isFavorite: false,
-      },
-      {
-        id: 3,
-        title: 'C',
-        description: 'CCCCCCCC',
-        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
-        ageGroup: '3-5',
-        imageUrl: 'https://pic.pnnet.dev/256x256',
-        comments: [
-        { user: 'احمد', text: 'مفيد' },
-        { user: 'معتز', text: 'مفيد جدا' }
-      ],
-      isFavorite: false,
-      },
-      {
-        id: 4,
-        title: 'D',
-        description: 'DDDDD',
-        content: 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
-        ageGroup: '6-9',
-        imageUrl: 'https://pic.pnnet.dev/256x256',
-        comments: [
-        { user: 'احمد', text: 'مفيد' },
-        { user: 'معتز', text: 'مفيد جدا' }
-      ],
-      isFavorite: false,
-      },
-    ];
-
-  constructor(private route: ActivatedRoute,private favoriteService: FavoriteService) {}
+  constructor(
+    private route: ActivatedRoute,
+    private storyService: StoryService,
+    private favoriteService: FavoriteService,
+  ) {}
 
   ngOnInit(): void {
-    this.storyId = Number(this.route.snapshot.paramMap.get('id'));
-    this.story = this.stories.find(s => s.id === this.storyId);
+    const contentID = Number(this.route.snapshot.paramMap.get('contentID'));
 
+    this.loadFavorites();
+
+    this.loadStory(contentID);
+  }
+
+  loadFavorites() {
+    this.favoriteService.getMyFavorites().subscribe(favs => {
+      this.favoriteIds = new Set(favs.map(f => f.contentID));
+      this.updateStoryFavoriteStatus();
+    });
+  }
+
+  loadStory(id: number) {
+    this.storyService.getStoryById(id).subscribe(data => {
+      this.story = data;
+      this.updateStoryFavoriteStatus();
+      // this.loadComments(id);
+    });
+  }
+
+  updateStoryFavoriteStatus() {
     if (this.story) {
-      this.story.isFavorite = this.favoriteService.isStoryFavorite(this.story.id);
-    }
-  }
-  addComment() {
-    if (this.newComment.trim() && this.story) {
-      this.story.comments.push({ user: this.username, text: this.newComment.trim() });
-      this.newComment = '';
+      this.story.isFavorite = this.favoriteIds.has(this.story.contentID);
+      this.isFav = this.story.isFavorite;
     }
   }
 
-  toggleFavorite(): void {
-    if (!this.story) return;
-
-    if (this.favoriteService.isStoryFavorite(this.story.id)) {
-      this.favoriteService.removeStory(this.story.id);
-      this.story.isFavorite = false;
+  toggleFavorite(story: IStory) {
+    if (story.isFavorite) {
+      this.favoriteService.removeFromFavorite(story.contentID).subscribe(() => {
+        story.isFavorite = false;
+        this.favoriteIds.delete(story.contentID);
+        this.isFav = false;
+      });
     } else {
-      this.favoriteService.addStory(this.story);
-      this.story.isFavorite = true;
+      this.favoriteService.addToFavorite(story.contentID).subscribe(() => {
+        story.isFavorite = true;
+        this.favoriteIds.add(story.contentID);
+        this.isFav = true;
+      });
     }
   }
   like() {
@@ -125,5 +104,20 @@ dislike() {
     this.dislikes++;
     this.selectedLike = 'dislike';
   }
+  }
+
+
 }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+

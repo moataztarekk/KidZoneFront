@@ -1,10 +1,10 @@
 export interface IStory {
-  id: number;
+contentID: number;
   title: string;
   description: string;
-  content: string;
-  ageGroup: string;
-  imageUrl: string;
-  comments: { user: string; text: string }[];
+  contentType: string;
+  text_Content: string;
+  imgUrl: string | null;
+  categories: string[];
   isFavorite?: boolean;
 }

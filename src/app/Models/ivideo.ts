@@ -1,10 +1,15 @@
 export interface IVideo {
-  id: number;
+  contentID: number;
   title: string;
+  description: string;
+  contentType: string;
+  createdAt: string | null;
   url: string;
-  ageGroup: string;
-  likes: number;
-  dislikes: number;
-  views: number;
-  comments: { user: string; content: string }[];
+  duration: string;
+  text_Content: string | null;
+  imgUrl: string | null;
+  categories: string[];
+  likes?: number;
+  dislikes?: number;
+  comments?: { user: string; content: string }[];
 }

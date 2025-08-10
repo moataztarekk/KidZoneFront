@@ -1,194 +1,54 @@
-<style>
-  .container {
-    font-family: 'Cairo', sans-serif;
-    background: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
-    padding: 2rem 3rem;
-    box-shadow: 0 0 20px rgba(224, 184, 0, 0.3);
-    max-width: 1200px;
-    margin: 3rem auto 5rem auto;
-    color: #1a3a3a;
-  }
-
-  h2 {
-    color: #e0b800;
-    font-weight: 900;
-    font-size: 2.5rem;
-    text-align: center;
-    margin-bottom: 2.5rem;
-    text-shadow: 0 0 5px #f3f704;
-  }
-
-  .form-label {
-    font-weight: 700;
-    color: #333;
-  }
-
-  .form-select {
-    border: 2px solid #e0b800;
-    border-radius: 50px !important;
-    font-weight: 600;
-    color: #1a3a3a;
-    padding: 0.5rem 1rem;
-    transition: border-color 0.3s ease;
-  }
-
-  .form-select:focus {
-    border-color: #f3f704;
-    box-shadow: 0 0 8px #f3f704;
-    outline: none;
-  }
-
-  .story-card {
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 0 15px rgba(224, 184, 0, 0.4);
-    border: 2px solid #e0b800;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .story-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 0 25px rgba(224, 184, 0, 0.7);
-  }
-
-  .card-img-top {
-    border-radius: 16px 16px 0 0;
-    max-height: 200px;
-    object-fit: cover;
-    box-shadow: 0 0 12px rgba(224, 184, 0, 0.7);
-  }
-
-  .card-title {
-    color: #296a78 !important;
-    font-weight: 900 !important;
-    font-size: 1.3rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .card-text {
-    color: #555 !important;
-    font-weight: 600;
-    font-size: 0.9rem;
-  }
-
-  .btn {
-    border-radius: 50px !important;
-    font-weight: 700;
-    transition: all 0.3s ease;
-    min-width: 110px;
-  }
-
-  .btn-sm {
-    padding: 0.3rem 1.2rem;
-  }
-
-  .btn:hover {
-    box-shadow: 0 0 12px rgba(224, 184, 0, 0.7);
-  }
-
-  .btn-outline-warning {
-    border: 2px solid #e0b800 !important;
-    color: #e0b800 !important;
-  }
-
-  .btn-outline-warning:hover {
-    background: linear-gradient(to right, #e0b800, #f3f704);
-    color: #000 !important;
-    box-shadow: 0 0 15px #f3f704;
-  }
-
-  .btn-outline-danger {
-    color: #e0b800 !important;
-    border-color: #e0b800 !important;
-  }
-
-  .btn-outline-danger:hover {
-    background: linear-gradient(to right, #e0b800, #f3f704);
-    color: #000 !important;
-    border-color: #f3f704 !important;
-    box-shadow: 0 0 15px #f3f704;
-  }
-
-  .btn-danger {
-    background: linear-gradient(to right, #e0b800, #f3f704) !important;
-    color: #000 !important;
-    border: none !important;
-    box-shadow: 0 0 15px #f3f704 !important;
-  }
-
-  .d-flex.justify-content-center.gap-2 {
-    margin-top: auto;
-  }
-</style>
-
 <div class="container" dir="rtl">
   <h2>قصص وروايات</h2>
 
-  <!-- Filter by age group -->
-  <div class="row mb-5 justify-content-center">
-    <div class="col-md-5">
-      <label for="ageGroup" class="form-label fw-bold text-secondary">
-        الفلترة حسب الفئة العمرية:
-      </label>
-      <select
-        id="ageGroup"
-        class="form-select"
-        [(ngModel)]="selectedAgeGroup"
-        (change)="filterStories()"
-      >
-        <option value="">كل الأعمار</option>
-        <option value="3-5">من 3 إلى 5 سنوات</option>
-        <option value="6-9">من 6 إلى 9 سنوات</option>
-        <option value="10+">10 سنوات فأكثر</option>
-      </select>
-    </div>
+  <!-- search -->
+  <div class="input-group input-group-lg mb-5">
+      <input type="text" class="form-control " placeholder="ابحث واستكشف..." [(ngModel)]="searchTerm" (input)="filterFavorites()"
+        style="border-radius: 10px; border: 2px solid gray; padding: 15px 20px; background: rgba(255, 255, 255, 0.95); font-size: 1rem;"
+        >
   </div>
 
   <!-- story show -->
-  <div class="row">
-    <div class="col-md-3 mb-4" *ngFor="let story of filteredStories">
+  <div class="row g-3">
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let story of filteredStories">
       <div class="card story-card h-100 shadow-lg border-0 rounded-4">
-        <a [routerLink]="['/story', story.id]" class="text-decoration-none">
+        <a [routerLink]="['/story', story.contentID]" class="text-decoration-none">
           <img
-            [src]="story.imageUrl"
+            [src]="story.imgUrl"
             alt="{{ story.title }}"
             class="card-img-top"
+            style="height: 200px; object-fit: cover; border-radius: 16px 16px 0 0;"
           />
         </a>
 
         <div class="card-body text-center d-flex flex-column">
           <h5 class="card-title">{{ story.title }}</h5>
-          <p class="card-text">{{ story.description }}</p>
-          <p class="card-text">الفئة العمرية: {{ story.ageGroup }}</p>
+          <p class="card-text flex-grow-1">{{ story.description }}</p>
 
-          <!-- Fav btn-->
-          <div class="d-flex justify-content-center gap-2 mt-auto">
+          <!-- Fav btn -->
+          <div class="d-flex justify-content-center gap-2 mt-auto flex-wrap">
             <a
-              [routerLink]="['/story', story.id]"
-              class="btn btn-outline-warning btn-sm rounded-pill"
-              aria-label="قراءة "
+              [routerLink]="['/story', story.contentID]"
+              class="btn btn-outline-warning btn-sm rounded-pill flex-grow-1 flex-sm-grow-0"
+              aria-label="قراءة"
             >
-              📖 قراءة 
+              📖 قراءة
             </a>
 
             <button
-              class="btn btn-sm rounded-pill"
+              class="btn btn-sm rounded-pill flex-grow-1 flex-sm-grow-0"
               [ngClass]="{
-                'btn-danger': isFavorite(story.id),
-                'btn-outline-danger': !isFavorite(story.id)
+                'btn-danger': story.isFavorite,
+                'btn-outline-danger': !story.isFavorite
               }"
               (click)="toggleFavorite(story)"
-              aria-label="إضافة إلى المفضلة"
+              aria-label="تبديل المفضلة"
             >
               <i
                 class="bi"
                 [ngClass]="{
-                  'bi-heart-fill': isFavorite(story.id),
-                  'bi-heart': !isFavorite(story.id)
+                  'bi-heart-fill': story.isFavorite,
+                  'bi-heart': !story.isFavorite
                 }"
               ></i>
             </button>
@@ -198,3 +58,4 @@
     </div>
   </div>
 </div>
+

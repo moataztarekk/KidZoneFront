@@ -4,3 +4,9 @@
 .navbar .nav-links span {
   font-family: 'Cairo', sans-serif;
 }
+.nav-link.active {
+  background-color: rgba(0, 0, 0, 0.1); 
+  border-radius: 20px;
+  padding: 5px 12px;    
+}
+

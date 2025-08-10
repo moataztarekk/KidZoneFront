@@ -1,19 +1,20 @@
+
 <main class="main-content" dir="rtl" style="font-family: 'Cairo', sans-serif;">
 
 
 <!-- Hero Section -->
-<!-- Hero Section -->
-<div class="hero-image-container position-relative text-white">
+<div class="hero-image-container position-relative text-white ">
   <img src="../../../assets/2.png" alt="خلفية الأطفال" class="hero-image w-100" style="height: 100vh; object-fit: cover;">
 
   <!-- Overlay -->
-  <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100" 
-       style="background: rgba(24, 20, 0, 0.521);"></div>
+  <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100"
+    style="background: rgba(24, 20, 0, 0.521);"></div>
 
   <!-- Hero Content -->
-<div class="hero-content position-absolute top-50 start-0 translate-middle-y p-5 d-flex flex-column align-items-center text-center" style="max-width: 600px;">
-      <!-- اللوجو -->
-    <div class="mb-4">
+<!-- <div class="hero-content position-absolute top-50 start-0 translate-middle-y p-5 d-flex flex-column align-items-center text-center" style="max-width: 600px;"> -->
+  <div class="hero-content position-absolute top-50 start-50 translate-middle p-5 d-flex flex-column align-items-center text-center" style="max-width: 600px;">
+      <!-- logo -->
+    <div class="mb-1">
       <img src="../../../assets/logo.png" alt="شعار KidZone" style="max-width: 200px;">
     </div>
   <h1 class="fw-bold mb-3" style="color: #fff; font-size: 3rem; font-weight: 900;">
@@ -23,31 +24,6 @@
     منصة آمنة وتعليمية وترفيهية للأطفال
   </p>
 
-  <!-- Search -->
-  <div class="search-container w-100">
-    <div class="input-group input-group-lg mb-3">
-      <input type="text" class="form-control" placeholder="ابحث واستكشف..." [(ngModel)]="searchQuery"
-        style="border-radius: 10px; border: none; padding: 15px 20px; background: rgba(255, 255, 255, 0.95); font-size: 1rem;">
-      <button class="btn fw-bold"
-        style="background: linear-gradient(to right, #e0b800, #f3f704); color: #000; border-radius: 10px; border: none; font-weight: bold;"
-        onmouseover="this.style.background='linear-gradient(to right, #f3f704, #e0b800)'" 
-        onmouseout="this.style.background='linear-gradient(to right, #e0b800, #f3f704)'">
-        بحث
-      </button>
-    </div>
-
-    <!-- Filters -->
-    <div class="filter-container mt-3 d-flex flex-wrap justify-content-center gap-2">
-      <button *ngFor="let cat of [{k:'all',t:'الكل'},{k:'religious',t:'قصص دينية'},{k:'educational',t:'تعليمية'},{k:'entertainment',t:'ترفيهية'},{k:'stories',t:'حكايات'}]" 
-        (click)="filter(cat.k)"
-        class="btn btn-outline-light rounded-pill px-3"
-        style="background: #fff; color: #e0b800; border: 2px solid #e0b800; font-weight: 600; transition: all 0.3s ease;"
-        onmouseover="this.style.background='linear-gradient(to right, #e0b800, #f3f704)';this.style.color='#000'"
-        onmouseout="this.style.background='#fff';this.style.color='#e0b800'">
-        {{cat.t}}
-      </button>
-    </div>
-  </div>
 </div>
 
 </div>
@@ -73,50 +49,67 @@
   </section>
 
   <!-- Top Videos Section -->
-  <section class="py-5 bg-info bg-opacity-10" dir="rtl">
-    <div class="container">
-      <h2 class="text-center fw-bold mb-5 display-6" style="color: #296a78;">أفضل الفيديوهات</h2>
-      <div class="row" *ngIf="topVideos?.length; else noVideos">
-        <div class="col-sm-6 col-md-4 col-lg-3 mb-4" *ngFor="let video of topVideos">
-          <div class="card video-card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-            <img [src]="video.thumbnail" class="card-img-top object-fit-cover" alt="Video Thumbnail" style="height: 180px;">
-            <div class="card-body text-center">
-              <h6 class="card-title fw-semibold text-secondary">{{ video.title }}</h6>
-            </div>
+  <!-- Top Videos Section -->
+<section class="py-5 bg-info bg-opacity-10" dir="rtl">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5 display-6" style="color: #296a78;">أفضل الفيديوهات</h2>
+    <div class="row" *ngIf="topVideos?.length; else noVideos">
+      <div class="col-sm-6 col-md-4 col-lg-3 mb-4" *ngFor="let video of topVideos">
+        <div
+          class="card video-card h-100 border-0 shadow-sm rounded-4 overflow-hidden"
+          style="cursor: pointer"
+          (click)="goToVideoDetails(video)"
+        >
+          <video
+            [src]="video.url"
+            controls
+            preload="metadata"
+            class="card-img-top object-fit-cover"
+            style="height: 180px; width: 100%;"
+          ></video>
+          <div class="card-body text-center">
+            <h6 class="card-title fw-semibold text-secondary">{{ video.title }}</h6>
           </div>
         </div>
       </div>
-      <ng-template #noVideos>
-        <p class="text-center text-muted">لا يوجد فيديوهات حالياً</p>
-      </ng-template>
     </div>
-    <div class="text-center mt-3">
-      <a routerLink="/videos" class="btn btn-outline-danger rounded-5 px-4">عرض جميع الفيديوهات</a>
-    </div>
-  </section>
+    <ng-template #noVideos>
+      <p class="text-center text-muted">لا يوجد فيديوهات حالياً</p>
+    </ng-template>
+  </div>
+  <div class="text-center mt-3">
+    <a routerLink="/videos" class="btn btn-outline-danger rounded-5 px-4">عرض جميع الفيديوهات</a>
+  </div>
+</section>
 
   <!-- Top Stories Section -->
-  <section class="py-5 bg-warning bg-opacity-10" dir="rtl">
-    <div class="container">
-      <h2 class="text-center fw-bold mb-5 display-6" style="color: #296a78;">أفضل القصص</h2>
-      <div class="row" *ngIf="topStories?.length; else noStories">
-        <div class="col-sm-6 col-md-4 col-lg-3 mb-4" *ngFor="let story of topStories">
-          <div class="card story-card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-            <img [src]="story.thumbnail" class="card-img-top object-fit-cover" alt="Story Thumbnail" style="height: 180px;">
-            <div class="card-body text-center">
-              <h6 class="card-title fw-semibold text-secondary">{{ story.title }}</h6>
-            </div>
+<!-- Top Stories Section -->
+<section class="py-5 bg-warning bg-opacity-10" dir="rtl">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5 display-6" style="color: #296a78;">أفضل القصص</h2>
+    <div class="row" *ngIf="topStories?.length; else noStories">
+      <div class="col-sm-6 col-md-4 col-lg-3 mb-4" *ngFor="let story of topStories">
+        <div
+          class="card story-card h-100 border-0 shadow-sm rounded-4 overflow-hidden"
+          style="cursor: pointer"
+          (click)="goToStoryDetails(story)"
+        >
+          <img [src]="story.imgUrl" class="card-img-top object-fit-cover" alt="Story Image" style="height: 180px;">
+          <div class="card-body text-center">
+            <h6 class="card-title fw-semibold text-secondary">{{ story.title }}</h6>
           </div>
         </div>
       </div>
-      <ng-template #noStories>
-        <p class="text-center text-muted">لا يوجد قصص حالياً</p>
-      </ng-template>
     </div>
-    <div class="text-center mt-3">
-      <a routerLink="/stories" class="btn btn-outline-danger rounded-5 px-4">عرض جميع القصص</a>
-    </div>
-  </section>
+    <ng-template #noStories>
+      <p class="text-center text-muted">لا يوجد قصص حالياً</p>
+    </ng-template>
+  </div>
+  <div class="text-center mt-3">
+    <a routerLink="/stories" class="btn btn-outline-danger rounded-5 px-4">عرض جميع القصص</a>
+  </div>
+</section>
+
 
   <!-- About Section -->
   <section class="about-section py-5 text-center h-50">

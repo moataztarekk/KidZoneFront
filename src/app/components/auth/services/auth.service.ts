@@ -1,51 +1,46 @@
 import { Injectable } from '@angular/core';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { catchError, tap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private storageKey = 'kidzone_users';
+  private loginUrl = 'http://kidzone.runasp.net/api/Auth/login';
+  private registerUrl = 'http://kidzone.runasp.net/api/Auth/register-parent';
 
-  constructor() {}
+  constructor(private http: HttpClient) {}
 
   register(userData: any): Observable<any> {
-    const users = this.getUsers();
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
 
-    // ✅ تحقق لو الإيميل موجود بالفعل
-    if (users.find((u: any) => u.email === userData.email)) {
-      return throwError(() => ({ error: { message: 'هذا البريد مسجل بالفعل' } }));
-    }
-
-    userData.id = Date.now(); // ID مؤقت
-    userData.createdAt = new Date();
-    users.push(userData);
-
-    localStorage.setItem(this.storageKey, JSON.stringify(users));
-    return of({ message: 'تم التسجيل بنجاح' });
+    return this.http.post<any>(this.registerUrl, userData, { headers }).pipe(
+      catchError(error => {
+        const errorMsg = error.error?.message || 'خطأ في التسجيل';
+        return throwError(() => ({ error: { message: errorMsg } }));
+      })
+    );
   }
 
-login(credentials: any): Observable<any> {
-  const users = this.getUsers();
-  console.log('All Users:', users); // ✅ للتأكد من البيانات
+  login(credentials: any): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
 
-  const user = users.find(
-    (u: any) =>
-      u.email.trim().toLowerCase() === credentials.email.trim().toLowerCase() &&
-      u.password === credentials.password
-  );
-
-  if (!user) {
-    return throwError(() => ({ error: { message: 'بيانات الدخول غير صحيحة' } }));
+    return this.http.post<any>(this.loginUrl, credentials, { headers }).pipe(
+      tap(response => {
+        if (response.user) {
+          this.saveCurrentUser(response.user);
+        }
+      }),
+      catchError(error => {
+        const errorMsg = error.error?.message || 'بيانات الدخول غير صحيحة';
+        return throwError(() => ({ error: { message: errorMsg } }));
+      })
+    );
   }
 
-  localStorage.setItem('currentUser', JSON.stringify(user));
-  return of({ message: 'تم تسجيل الدخول بنجاح', user });
-}
-
-
-  getUsers(): any[] {
-    return JSON.parse(localStorage.getItem(this.storageKey) || '[]');
+  saveCurrentUser(user: any): void {
+    localStorage.setItem('currentUser', JSON.stringify(user));
   }
 
   getCurrentUser(): any {

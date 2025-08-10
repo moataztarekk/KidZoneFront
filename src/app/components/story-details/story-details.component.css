@@ -1,0 +1,189 @@
+.story-page {
+    position: relative;
+    min-height: 100vh;
+    font-family: 'Cairo', sans-serif;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+  }
+
+  /* التراكب الأبيض مع شفافية */
+  .story-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 0;
+  }
+
+  /* صندوق المحتوى */
+  .story-box {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(224, 184, 0, 0.3);
+    color: #333;
+  }
+
+  /* عنوان القصة */
+  .story-title {
+    font-family: 'Comic Sans MS', cursive;
+    color: #e0b800;
+    font-weight: 900;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 5px #f3f704;
+  }
+
+  /* صورة القصة */
+  .story-image {
+    display: block;
+    max-height: 300px;
+    object-fit: contain;
+    margin: 0 auto 2rem auto;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(224, 184, 0, 0.7);
+  }
+
+  /* معلومات الفئة العمرية */
+  .story-info p {
+    color: #e0b800;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  /* زر المفضلة */
+  .btn-favorite {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: none;
+  }
+  .btn-favorite.btn-danger {
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    color: #000;
+    box-shadow: 0 0 10px #f3f704;
+  }
+  .btn-favorite.btn-outline-danger {
+    background: transparent;
+    color: #e0b800;
+    border: 2px solid #e0b800;
+  }
+  .btn-favorite.btn-outline-danger:hover {
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    color: #000;
+    box-shadow: 0 0 10px #f3f704;
+  }
+
+  /* أزرار الإعجاب وعدم الإعجاب */
+  .btn-like, .btn-dislike {
+    border-radius: 50px;
+    font-weight: 700;
+    padding: 0.6rem 2rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+  }
+  .btn-like.btn-success {
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    color: #000;
+    box-shadow: 0 0 10px #f3f704;
+  }
+  .btn-like.btn-outline-success {
+    background: transparent;
+    color: #e0b800;
+    border: 2px solid #e0b800;
+  }
+  .btn-like.btn-outline-success:hover {
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    color: #000;
+    box-shadow: 0 0 10px #f3f704;
+  }
+
+  .btn-dislike.btn-danger {
+    background: linear-gradient(to right, #f44336, #d32f2f);
+    color: #fff;
+    box-shadow: 0 0 10px #d32f2f;
+  }
+  .btn-dislike.btn-outline-danger {
+    background: transparent;
+    color: #f44336;
+    border: 2px solid #f44336;
+  }
+  .btn-dislike.btn-outline-danger:hover {
+    background: linear-gradient(to right, #f44336, #d32f2f);
+    color: #fff;
+    box-shadow: 0 0 10px #d32f2f;
+  }
+
+  /* محتوى القصة */
+  .story-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 2px solid #e0b800;
+    color: #333;
+    white-space: pre-line;
+    margin-bottom: 2rem;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* قسم التعليقات */
+  .comments-section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 0 15px rgba(224, 184, 0, 0.4);
+  }
+  .comments-section h5 {
+    color: #e0b800;
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+
+  .list-group-item {
+    border: none;
+    border-bottom: 1px solid #e0b800;
+    color: #333;
+  }
+  .list-group-item:last-child {
+    border-bottom: none;
+  }
+
+  /* input و زر إرسال التعليق */
+  .input-group input.form-control {
+    border-radius: 50px 0 0 50px;
+    border: 2px solid #e0b800;
+    padding: 0.5rem 1rem;
+    color: #333;
+    font-weight: 600;
+  }
+
+  .input-group button {
+    border-radius: 0 50px 50px 0;
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    border: none;
+    color: #000;
+    font-weight: 700;
+    transition: background 0.3s ease;
+    padding: 0.5rem 1.5rem;
+  }
+  .input-group button:hover {
+    background: linear-gradient(to right, #f3f704, #e0b800);
+  }
+
+
+

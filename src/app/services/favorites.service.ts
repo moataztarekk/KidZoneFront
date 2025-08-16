@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { IVideo } from '../Models/ivideo';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { IStory } from '../Models/istory';
+import { IVideoDetails } from '../Models/ivideo-details';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +17,7 @@ export class FavoriteService {
   });
   private favoriteVideos: IVideo[] = [];
   private favoriteStories: IStory[] = [];
- constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {}
 
   addVideo(video: IVideo) {
     if (!this.favoriteVideos.some(v => v.contentID === video.contentID)) {
@@ -67,7 +68,7 @@ export class FavoriteService {
   }
 
 
-  
+
   addToFavorite(storyId: number): Observable<any> {
     return this.http.post('http://kidzone.runasp.net/api/Favorite/add', { contentID: storyId }, { headers: this.headers });
   }

@@ -1,3 +1,4 @@
+import { IVideoDetails } from './../../Models/ivideo-details';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -16,15 +17,15 @@ import { VideoService } from '../../services/video.service';
 
 export class VideoLibraryComponent implements OnInit{
   selectedCategory = '';
-  filteredVideos: IVideo[] = [];
+  filteredVideos: IVideoDetails[] = [];
   favoriteVideoIds: number[] = [];
-  videos: IVideo[] = [];
+  videos: IVideoDetails[] = [];
   categories: string[] = [];
 
   constructor(private favoriteService: FavoriteService, private videoService: VideoService) {}
 
   ngOnInit(): void {
-    this.videoService.getVideos().subscribe((data) => {
+    this.videoService.getAllVideos().subscribe((data) => {
       this.videos = data;
       // جمع كل التصنيفات من جميع الفيديوهات بدون تكرار
       const allCategories = this.videos.flatMap(v => v.categories || []);

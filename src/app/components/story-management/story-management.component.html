@@ -30,66 +30,46 @@
           <h5 class="mb-4">القصص</h5>
 
           <!-- Card 1 -->
-          <div class="card mb-4 shadow-sm">
-            <div class="card-body d-flex">
-              <img
-                src="https://img.freepik.com/free-vector/kids-reading-book-together_1308-44217.jpg"
-                alt="غلاف القصة"
-                style="width: 100px; height: 100px; border-radius: 10px"
-                class="mt-1 m-4"
-              />
+          <div *ngIf="stories.length > 0; else noStories">
+            <div *ngFor="let story of stories" class="card mb-4 shadow-sm">
+              <div class="card-body d-flex">
+                <img
+                  [src]="story.imgUrl || 'assets/default-story-image.jpg'"
+                  alt="غلاف القصة"
+                  style="width: 100px; height: 100px; border-radius: 10px"
+                  class="mt-1 m-4"
+                />
 
-              <div class="flex-grow-1">
-                <h5 class="card-title">قصة الأصدقاء الثلاثة</h5>
-                <p class="text-muted">
-                  قصة تعلم الأطفال أهمية التعاون والصداقة
-                </p>
-                <p><strong>الفئة:</strong> قصص تعليمية</p>
-                <p><strong>العمر المناسب:</strong> 4 - 8 سنوات</p>
-              </div>
+                <div class="flex-grow-1">
+                  <h5 class="card-title">{{ story.title }}</h5>
+                  <p class="text-muted">{{ story.description }}</p>
+                  <p>
+                    <strong>الفئات:</strong>
+                    {{ story.categories?.join(", ") }}
+                  </p>
+                </div>
 
-              <div class="d-flex flex-column gap-2">
-                <button
-                  (click)="navigateToEditStory()"
-                  class="btn btn-outline btn-edit btn-sm"
-                >
-                  تعديل
-                </button>
-                <button class="btn btn-outline btn-delete btn-sm">حذف</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="card mb-4 shadow-sm">
-            <div class="card-body d-flex">
-              <img
-                src="https://img.freepik.com/free-vector/little-boy-reading-book-under-tree_1308-27229.jpg"
-                alt="غلاف القصة"
-                style="width: 100px; height: 100px; border-radius: 10px"
-                class="mt-1 m-4"
-              />
-
-              <div class="flex-grow-1">
-                <h5 class="card-title">رحلة الأرنب الذكي</h5>
-                <p class="text-muted">
-                  مغامرة ممتعة لأرنب ذكي يتغلب على التحديات
-                </p>
-                <p><strong>الفئة:</strong> قصص مغامرات</p>
-                <p><strong>العمر المناسب:</strong> 5 - 9 سنوات</p>
-              </div>
-
-              <div class="d-flex flex-column gap-2">
-                <button
-                  (click)="navigateToEditStory()"
-                  class="btn btn-outline btn-edit btn-sm"
-                >
-                  تعديل
-                </button>
-                <button class="btn btn-outline btn-delete btn-sm">حذف</button>
+                <div class="d-flex flex-column gap-2">
+                  <button
+                    (click)="navigateToEditStory(story.contentID)"
+                    class="btn btn-outline btn-edit btn-sm"
+                  >
+                    تعديل
+                  </button>
+                  <button
+                    (click)="deleteStory(story.contentID)"
+                    class="btn btn-outline btn-delete btn-sm"
+                  >
+                    حذف
+                  </button>
+                </div>
               </div>
             </div>
           </div>
+
+          <ng-template #noStories>
+            <p class="text-center text-muted">لا توجد قصص متاحة حالياً.</p>
+          </ng-template>
         </div>
       </div>
     </div>

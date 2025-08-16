@@ -1,0 +1,73 @@
+.card {
+  border-radius: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card-body {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #b8ab1d;
+}
+
+.text-muted {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Buttons */
+.btn-add {
+  background: #b8ab1d;
+  color: #fff;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(129, 199, 132, 0.3);
+  border: none;
+}
+
+.btn-add:hover {
+  background: #b8ab1d;
+}
+
+.btn-edit {
+  border: 2px solid #b8ab1d;
+  color: #b8ab1d;
+  font-weight: bold;
+  border-radius: 8px;
+  /* transition: all 0.2s; */
+}
+
+.btn-edit:hover {
+  background: #b8ab1d;
+  color: white;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.btn-delete {
+  border: 2px solid #ff8a65;
+  color: #d84315;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+.btn-delete:hover {
+  background: #ff8a65;
+   color: white;
+}

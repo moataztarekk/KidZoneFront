@@ -23,14 +23,14 @@
           <div class="card shadow p-4">
             <h3 class="mb-4 text-center text-primary">تعديل القصة</h3>
 
-            <form>
+            <form [formGroup]="storyForm" (ngSubmit)="onSubmit()">
               <div class="mb-3">
                 <label class="form-label">عنوان القصة</label>
                 <input
                   type="text"
                   class="form-control"
+                  formControlName="title"
                   placeholder="أدخل عنوان القصة"
-                  required
                 />
               </div>
 
@@ -39,8 +39,8 @@
                 <textarea
                   class="form-control"
                   rows="2"
+                  formControlName="description"
                   placeholder="اكتب وصفًا قصيرًا..."
-                  required
                 ></textarea>
               </div>
 
@@ -49,8 +49,8 @@
                 <input
                   type="url"
                   class="form-control"
+                  formControlName="imageUrl"
                   placeholder="https://example.com/story-image.jpg"
-                  required
                 />
               </div>
 
@@ -59,14 +59,13 @@
                 <textarea
                   class="form-control"
                   rows="6"
+                  formControlName="content"
                   placeholder="اكتب نص القصة هنا..."
-                  required
                 ></textarea>
               </div>
 
               <div class="mb-4">
                 <label class="form-label fw-bold d-block">اختر الفئات</label>
-
                 <div
                   class="category-box p-3 rounded-3"
                   style="
@@ -76,74 +75,22 @@
                     overflow-y: auto;
                   "
                 >
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
+                  <div
+                    *ngFor="let cat of categories; let i = index"
+                    class="form-check d-flex align-items-center gap-2 mb-2"
+                  >
                     <input
                       class="form-check-input ms-2"
                       type="checkbox"
-                      id="cat1"
-                      value="Food"
+                      [id]="'cat' + cat.categoryID"
+                      [checked]="i === 0"
+                      (change)="onCategoryChange($event, cat.categoryID)"
                     />
-                    <label class="form-check-label" for="cat1"> الطعام</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat2"
-                      value="Education"
-                    />
-                    <label class="form-check-label" for="cat2"> التعليم</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat3"
-                      value="Entertainment"
-                    />
-                    <label class="form-check-label" for="cat3"> الترفيه</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat4"
-                      value="Health"
-                    />
-                    <label class="form-check-label" for="cat4"> الصحة</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat5"
-                      value="Stories"
-                    />
-                    <label class="form-check-label" for="cat5"> القصص</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat6"
-                      value="Science"
-                    />
-                    <label class="form-check-label" for="cat6"> العلوم</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat7"
-                      value="Music"
-                    />
-                    <label class="form-check-label" for="cat7"> الموسيقى</label>
+                    <label
+                      class="form-check-label"
+                      [for]="'cat' + cat.categoryID"
+                      >{{ cat.name }}</label
+                    >
                   </div>
                 </div>
               </div>
@@ -156,6 +103,7 @@
                   <input
                     class="form-check-input ms-2"
                     type="checkbox"
+                    formControlName="isFree"
                     id="isFree"
                   />
                   <label class="form-check-label" for="isFree"
@@ -168,7 +116,11 @@
                 <button type="submit" class="btn btn-success px-4">
                   حفظ التعديلات
                 </button>
-                <button class="btn btn-secondary" (click)="goBack()">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  (click)="goBack()"
+                >
                   رجوع
                 </button>
               </div>

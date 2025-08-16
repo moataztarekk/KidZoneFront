@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { SidebarComponent } from '../sidebar/sidebar.component';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { CategoriesService } from '../../services/categories.service';
+
 
 @Component({
   selector: 'app-edit-category',
@@ -11,18 +13,30 @@ import { Router } from '@angular/router';
   styleUrl: './edit-category.component.css'
 })
 export class EditCategoryComponent {
-name = '';
-  static categoriesData: any[] = [];
 
-  constructor(private router: Router) {}
+    category: any = { id: 0, name: '' };
+
+  constructor(
+    private router: Router,
+    private categoryService: CategoriesService
+  ) {
+    const navigation = this.router.getCurrentNavigation();
+    if (navigation?.extras.state?.['category']) {
+      this.category = { ...navigation.extras.state['category'] };
+    }
+  }
 
   saveCategory() {
-    EditCategoryComponent.categoriesData.push({
-      id: EditCategoryComponent.categoriesData.length + 1,
-      name: this.name,
+    this.categoryService.updateCategory(this.category.id, this.category.name).subscribe({
+      next: () => {
+        alert('✅ تم تعديل الفئة بنجاح');
+        this.router.navigate(['/category']);
+      },
+      error: (err) => {
+        console.error(err);
+        alert('❌ فشل تعديل الفئة');
+      }
     });
-    alert('Category added: ' + this.name );
-    this.router.navigate(['/category']);
   }
 
   goBack() {

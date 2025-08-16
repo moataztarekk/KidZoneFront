@@ -1,4 +1,4 @@
 export interface IComment {
-  user: string;
-  content: string;
+  textComment: string;
+  userName?: string;
 }

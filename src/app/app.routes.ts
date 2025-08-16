@@ -13,13 +13,13 @@ import { FavoritesComponent } from './favorites/favorites.component';
 import { PaymentComponent } from './components/payment/payment.component';
 import { EditCategoryComponent } from './components/edit-category/edit-category.component';
 import { VideoManagementComponent } from './components/video-management/video-management.component';
-import { AddVideoComponent } from './components/add-video/add-video.component';
 import { EditVideoComponent } from './components/edit-video/edit-video.component';
 import { AddCategoryComponent } from './components/add-category/add-category.component';
 import { AddStoryComponent } from './components/add-story/add-story.component';
 import { EditStoryComponent } from './components/edit-story/edit-story.component';
 import { StoryManagementComponent } from './components/story-management/story-management.component';
 import { HomeComponent } from './components/home/home.component';
+import { CategoryComponent } from './components/category/category.component';
 
 
 export const routes: Routes = [
@@ -27,22 +27,21 @@ export const routes: Routes = [
   {path: 'login', component: LoginComponent },
   {path: 'register', component: RegisterComponent },
   {path: 'videoManage', component: VideoManagementComponent },
-  {path: 'videoManage/add', component: AddVideoComponent },
-  {path: 'videoManage/edit', component: EditVideoComponent },
+  {path: 'videoManage/add', component: EditVideoComponent },
+  {path: 'videoManage/edit/:id', component: EditVideoComponent },
   {path: 'storyManage', component: StoryManagementComponent },
   {path: 'storyManage/add', component: AddStoryComponent },
-  {path: 'storyManage/edit', component: EditStoryComponent },
+  {path: 'storyManage/edit/:id', component: EditStoryComponent },
   {path: 'users', component: UsersComponent },
-  {path: 'category', component: AddCategoryComponent },
+  {path: 'category', component: CategoryComponent },
   {path: 'add-category', component: AddCategoryComponent },
   {path: 'edit-category', component: EditCategoryComponent },
   {path:'report',component:ReportComponent},
   { path: 'hero', component: HeroComponent },
-
   { path: 'videos', component: VideoLibraryComponent },
   { path: 'video/:id', component: VideoDetailsComponent },
   { path: 'stories', component: StoryLibraryComponent },
-  { path: 'story/:id', component: StoryDetailsComponent },
+  { path: 'story/:contentID', component: StoryDetailsComponent },
   { path: 'favorites', component: FavoritesComponent },
   { path: 'home', component: HomeComponent },
 

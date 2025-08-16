@@ -1,40 +1,62 @@
-<div dir="rtl" class="d-flex align-items-center justify-content-center" 
-     style="min-height: 100vh; font-family: 'Cairo', sans-serif; background-color: #fff; position: relative;">
+<div dir="rtl" class="d-flex align-items-center justify-content-center"
+  style="min-height: 100vh; font-family: 'Cairo', sans-serif; background-color: #fff; position: relative;">
 
   <!-- Overlay أبيض مع شفافية خفيفة -->
   <div style="position: absolute; top:0; left:0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.9); z-index: 0;"></div>
 
-  <div class="subscription-box w-100" 
-       style="position: relative; z-index: 1; max-width: 900px; 
-              background: rgba(255, 255, 255, 0.75); 
-              backdrop-filter: blur(10px); 
-              border-radius: 16px; padding: 40px; 
+  <div class="subscription-box w-100"
+      style="position: relative; z-index: 1; max-width: 900px;
+              background: rgba(255, 255, 255, 0.75);
+              backdrop-filter: blur(10px);
+              border-radius: 16px; padding: 40px;
               box-shadow: 0 0 20px rgba(224, 184, 0, 0.3); color: #333;">
 
     <!-- العنوان -->
-    <h2 class="text-center form-title mb-5 fw-bold" 
+    <h2 class="text-center form-title mb-5 fw-bold"
         style="color: #e0b800; font-size: 2.5rem; text-shadow: 0 0 5px #f3f704;">
       اختر خطة الاشتراك المناسبة لطفلك
     </h2>
 
     <!-- خطط الاشتراك -->
-    <div class="row g-4 justify-content-center">
+    <div class="row g-4 justify-content-center mb-5">
       <div class="col-md-6 col-lg-4" *ngFor="let plan of plans">
-        <div class="p-4 h-100 rounded-4 text-end shadow" 
-             style="background-color: #fff; color: #333; border: 2px solid #e0b800;">
-          <div class="fs-1" style="color: #f3f704;">“</div>
+        <div class="p-4 h-100 rounded-4 text-end shadow"
+            style="background-color: #fff; color: #333; border: 2px solid #e0b800;">
+          <!-- <div class="fs-1" style="color: #f3f704;">“</div> -->
           <p class="mt-3 mb-4" style="font-weight: 600;">
             استمتع بخطة <strong>{{ plan.name }}</strong> مقابل
             <strong>{{ plan.price }} جنيه</strong>. احصل على محتوى آمن وترفيهي مناسب لعمر طفلك.
           </p>
-          <button class="btn w-100 fw-bold" 
+          <button class="btn w-100 fw-bold"
                   style="background: linear-gradient(to right, #e0b800, #f3f704); color: #000; border: none; border-radius: 10px;"
-                  [routerLink]="['/payment', plan.Id]" (click)="choosePlan(plan)">
+                  [routerLink]="['/payment', plan.id]" (click)="choosePlan(plan)">
             اشترك الآن
           </button>
         </div>
       </div>
     </div>
+
+    <!-- عرض الاشتراكات الشخصية -->
+    <h3 class="text-center mb-4" style="color: #e0b800;">اشتراكاتي الحالية</h3>
+    <div *ngIf="mySubscriptions.length > 0; else noSubs">
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6 col-lg-4" *ngFor="let sub of mySubscriptions">
+          <div class="p-4 h-100 rounded-4 text-end shadow"
+              style="background-color: #fff; color: #333; border: 2px solid #e0b800;">
+            <p class="mb-2" style="font-weight: 600;">
+              خطة: <strong>{{ sub.name }}</strong>
+            </p>
+            <p class="mb-2">
+              السعر: <strong>{{ sub.price }} جنيه</strong>
+            </p>
+            <!-- أضف معلومات أخرى حسب متوفر في sub -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-template #noSubs>
+      <p class="text-center" style="color: #888;">لا توجد اشتراكات حالية.</p>
+    </ng-template>
 
   </div>
 </div>

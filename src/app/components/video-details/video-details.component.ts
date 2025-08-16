@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { SafeUrlPipe } from '../../pipes/safe-url.pipe';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { FavoriteService } from '../../services/favorites.service';
 import { IVideo } from '../../Models/ivideo';
 import { VideoService } from '../../services/video.service';
+import { IVideoDetails } from '../../Models/ivideo-details';
+import { IContentDetails } from '../../Models/icontent-details';
 
 
 @Component({
@@ -30,7 +31,6 @@ export class VideoDetailsComponent implements OnInit {
     this.videoId = Number(this.route.snapshot.paramMap.get('id'));
     this.videoService.getVideoById(this.videoId).subscribe((video) => {
       this.video = video;
-      // يمكنك هنا إضافة أي معالجة إضافية
     });
   }
 

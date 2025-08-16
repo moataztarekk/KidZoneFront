@@ -1,5 +1,3 @@
-
-
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -8,6 +6,7 @@ import { IStory } from '../../Models/istory';
 import { StoryService } from '../../services/story.service';
 import { IComment } from '../../Models/icomment';
 import { HttpClient } from '@angular/common/http';
+import { FeedbackService } from '../../services/feedback.service';
 import { FavoriteService } from '../../services/favorites.service';
 
 
@@ -32,11 +31,12 @@ export class StoryDetailsComponent implements OnInit {
   dislikes: number = 0;
   selectedLike: 'like' | 'dislike' | null = null;
   private apiBaseUrl = 'http://kidzone.runasp.net/api/Feedback';
-
+// --------------------------
   constructor(
     private route: ActivatedRoute,
     private storyService: StoryService,
     private favoriteService: FavoriteService,
+    private feedbackService: FeedbackService
   ) {}
 
   ngOnInit(): void {
@@ -105,19 +105,4 @@ dislike() {
     this.selectedLike = 'dislike';
   }
   }
-
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

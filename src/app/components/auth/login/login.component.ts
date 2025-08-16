@@ -75,15 +75,14 @@ export class LoginComponent implements OnInit {
     this.authService.login({ email: this.email, password: this.password }).subscribe({
       next: (res) => {
         this.loading = false;
-        // استخدم بيانات الدور من استجابة الـ API مباشرة
         const user = res && res.user ? res.user : null;
         if (user && user.role) {
           if (user.role === 'parent') {
             this.router.navigate(['/home']);
           } else if (user.role === 'Admin' || user.role === 'manager') {
-            this.router.navigate(['/dashboard']);
+            this.router.navigate(['/report']);
           } else {
-            this.router.navigate(['/home']); // افتراضي
+            this.router.navigate(['/storyManage']);
           }
         } else {
           this.router.navigate(['/home']);

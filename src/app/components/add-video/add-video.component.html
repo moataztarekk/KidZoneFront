@@ -21,50 +21,55 @@
 
         <div class="col-md-10 p-5">
           <div class="card shadow p-4">
-            <h3 class="mb-4 text-center text-primary">اضافة الفيديو</h3>
+            <h2 class="mb-4 text-center">إضافة فيديو جديد</h2>
 
-            <form>
+            <form (ngSubmit)="addVideo()">
               <div class="mb-3">
                 <label class="form-label">عنوان الفيديو</label>
                 <input
                   type="text"
                   class="form-control"
+                  [(ngModel)]="videoData.title"
+                  name="title"
                   placeholder="أدخل عنوان الفيديو"
                   required
                 />
               </div>
 
               <div class="mb-3">
-                <label class="form-label">الوصف</label>
+                <label class="form-label">وصف الفيديو</label>
                 <textarea
                   class="form-control"
-                  rows="3"
+                  [(ngModel)]="videoData.description"
+                  name="description"
                   placeholder="اكتب وصفًا قصيرًا..."
-                  required
                 ></textarea>
               </div>
 
               <div class="mb-3">
-                <label class="form-label">رابط الفيديو</label>
+                <label class="form-label">رابط الفيديو (YouTube)</label>
                 <input
                   type="url"
                   class="form-control"
-                  placeholder="https://example.com/video.mp4"
+                  [(ngModel)]="videoData.url"
+                  name="url"
+                  placeholder="https://www.youtube.com/watch?v=example"
                   required
                 />
               </div>
 
               <div class="mb-3">
-                <label class="form-label">المدة (بالدقائق)</label>
+                <label class="form-label">مدة الفيديو (بالثواني)</label>
                 <input
-                  type="number"
-                  min="1"
+                  type="text"
                   class="form-control"
-                  placeholder="أدخل مدة الفيديو"
-                  required
+                  [(ngModel)]="videoData.duration"
+                  name="duration"
+                  placeholder="مثلاً: 120"
                 />
               </div>
 
+              <!-- Categories Part -->
               <div class="mb-4">
                 <label class="form-label fw-bold d-block">اختر الفئات</label>
 
@@ -77,97 +82,33 @@
                     overflow-y: auto;
                   "
                 >
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat1"
-                      value="Food"
-                    />
-                    <label class="form-check-label" for="cat1"> الطعام</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat2"
-                      value="Education"
-                    />
-                    <label class="form-check-label" for="cat2"> التعليم</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat3"
-                      value="Entertainment"
-                    />
-                    <label class="form-check-label" for="cat3"> الترفيه</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat4"
-                      value="Health"
-                    />
-                    <label class="form-check-label" for="cat4"> الصحة</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat5"
-                      value="Stories"
-                    />
-                    <label class="form-check-label" for="cat5"> القصص</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat6"
-                      value="Science"
-                    />
-                    <label class="form-check-label" for="cat6"> العلوم</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat7"
-                      value="Music"
-                    />
-                    <label class="form-check-label" for="cat7"> الموسيقى</label>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mb-4">
-                <label class="form-label fw-bold d-block"
-                  >هل الفيديو مجاني؟</label
-                >
-                <div class="form-check d-flex align-items-center gap-2">
-                  <input
-                    class="form-check-input ms-2"
-                    type="checkbox"
-                    id="isFree"
-                  />
-                  <label class="form-check-label" for="isFree"
-                    >نعم، الفيديو مجاني</label
+                  <div
+                    class="form-check d-flex align-items-center gap-2 mb-2"
+                    *ngFor="let cat of categories"
                   >
+                    <input
+                      class="form-check-input ms-2"
+                      type="checkbox"
+                      [id]="'cat' + cat.categoryID"
+                      [value]="cat.categoryID"
+                    />
+                    <label
+                      class="form-check-label"
+                      [for]="'cat' + cat.categoryID"
+                    >
+                      {{ cat.name }}
+                    </label>
+                  </div>
                 </div>
               </div>
 
-              <div class="d-flex justify-content-right gap-2 mt-4">
+              <div class="d-flex justify-content-end gap-2 mt-4">
                 <button type="submit" class="btn btn-success px-4">حفظ</button>
-                <button class="btn btn-secondary px-4" (click)="goBack()">
+                <button
+                  type="button"
+                  class="btn btn-secondary px-4"
+                  (click)="goBack()"
+                >
                   رجوع
                 </button>
               </div>

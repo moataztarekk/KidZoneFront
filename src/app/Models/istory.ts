@@ -1,5 +1,5 @@
 export interface IStory {
-contentID: number;
+  contentID: number;
   title: string;
   description: string;
   contentType: string;

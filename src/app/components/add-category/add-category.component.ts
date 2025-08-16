@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SidebarComponent } from '../sidebar/sidebar.component';
-
+import { CategoriesService } from '../../services/categories.service';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-add-category',
@@ -12,19 +12,28 @@ import { SidebarComponent } from '../sidebar/sidebar.component';
   styleUrl: './add-category.component.css'
 })
 export class AddCategoryComponent {
-  name = '';
-  static categoriesData: any[] = [];
+  name: string = '';
 
-  constructor(private router: Router) {}
+  constructor(private categoryService: CategoriesService, private router: Router) {}
 
-  saveCategory() {
-    AddCategoryComponent.categoriesData.push({
-      id: AddCategoryComponent.categoriesData.length + 1,
-      name: this.name,
+  addCategory() {
+    if (!this.name.trim()) {
+      alert('من فضلك أدخل اسم الفئة');
+      return;
+    }
+
+    this.categoryService.createCategory(this.name).subscribe({
+      next: (res) => {
+        alert('تم إضافة الفئة بنجاح');
+        this.router.navigate(['/category']);
+      },
+      error: (err) => {
+        console.error(err);
+        alert('حدث خطأ أثناء الإضافة');
+      }
     });
-    alert('Category added: ' + this.name );
-    this.router.navigate(['/category']);
   }
+
 
   goBack() {
     this.router.navigate(['/category']);

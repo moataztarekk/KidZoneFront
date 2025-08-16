@@ -1,0 +1,150 @@
+.video-container {
+    font-family: 'Cairo', sans-serif;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 2rem 3rem;
+    max-width: 900px;
+    margin: 3rem auto 5rem auto;
+    box-shadow: 0 0 20px rgba(224, 184, 0, 0.3);
+    color: #1a3a3a;
+  }
+
+  .video-title {
+    font-family: 'Comic Sans MS', cursive;
+    color: #e0b800;
+    font-weight: 900;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    text-shadow: 0 0 5px #f3f704;
+  }
+
+  video.video-player {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    border-radius: 16px;
+    border: 2px solid #e0b800;
+    box-shadow: 0 0 15px rgba(224, 184, 0, 0.4);
+    object-fit: contain;
+    margin-bottom: 2rem;
+  }
+
+  .video-info p {
+    color: #296a78;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-favorite {
+    border-radius: 50px !important;
+    font-weight: 700;
+    padding: 0.4rem 1.2rem;
+    cursor: pointer;
+    min-width: 160px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(224, 184, 0, 0.4);
+  }
+  .btn-favorite.btn-danger {
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    color: #000;
+    border: none;
+  }
+  .btn-favorite.btn-outline-danger {
+    background: transparent;
+    color: #e0b800;
+    border: 2px solid #e0b800;
+  }
+  .btn-favorite.btn-outline-danger:hover {
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    color: #000;
+    box-shadow: 0 0 15px #f3f704;
+  }
+
+  .btn-like, .btn-dislike {
+    border-radius: 50px !important;
+    font-weight: 700;
+    padding: 0.5rem 1.5rem;
+    min-width: 130px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn-like.btn-success {
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    color: #000;
+    border: none;
+    box-shadow: 0 0 15px #f3f704;
+  }
+  .btn-like.btn-outline-success {
+    background: transparent;
+    color: #e0b800;
+    border: 2px solid #e0b800;
+  }
+  .btn-like.btn-outline-success:hover {
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    color: #000;
+    box-shadow: 0 0 15px #f3f704;
+  }
+
+  .btn-dislike.btn-danger {
+    background: linear-gradient(to right, #f44336, #d32f2f);
+    color: #fff;
+    border: none;
+    box-shadow: 0 0 15px #d32f2f;
+  }
+  .btn-dislike.btn-outline-danger {
+    background: transparent;
+    color: #f44336;
+    border: 2px solid #f44336;
+  }
+  .btn-dislike.btn-outline-danger:hover {
+    background: linear-gradient(to right, #f44336, #d32f2f);
+    color: #fff;
+    box-shadow: 0 0 15px #d32f2f;
+  }
+
+  .comments-section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 0 15px rgba(224, 184, 0, 0.4);
+    margin-top: 2rem;
+  }
+  .comments-section h5 {
+    color: #e0b800;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+  }
+
+  .list-group-item {
+    border: none;
+    border-bottom: 1px solid #f3f704;
+    color: #1a3a3a;
+    font-weight: 600;
+  }
+  .list-group-item:last-child {
+    border-bottom: none;
+  }
+
+  .input-group input.form-control {
+    border-radius: 50px 0 0 50px !important;
+    border: 2px solid #e0b800 !important;
+    padding: 0.5rem 1rem;
+    color: #1a3a3a;
+    font-weight: 600;
+  }
+
+  .input-group button {
+    border-radius: 0 50px 50px 0 !important;
+    background: linear-gradient(to right, #e0b800, #f3f704);
+    border: none;
+    color: #000;
+    font-weight: 700;
+    padding: 0.5rem 1.2rem;
+    transition: background 0.3s ease;
+  }
+  .input-group button:hover {
+    background: linear-gradient(to right, #f3f704, #e0b800);
+  }

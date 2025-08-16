@@ -1,5 +1,3 @@
-
-
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -7,7 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { IStory } from '../../Models/istory';
 import { StoryService } from '../../services/story.service';
 import { FavoriteService } from '../../services/favorites.service';
-  
+
+
 @Component({
   selector: 'app-story-library',
   standalone: true,
@@ -31,7 +30,7 @@ export class StoryLibraryComponent implements OnInit {
   }
 
   loadStories() {
-    this.storyService.getStories().subscribe(stories => {
+    this.storyService.getAllStories().subscribe(stories => {
       this.stories = stories;
       this.markFavorites();
       this.filteredStories = [...this.stories];
@@ -40,7 +39,7 @@ export class StoryLibraryComponent implements OnInit {
 
   loadFavorites() {
     this.favoriteService.getMyFavorites().subscribe(favs => {
-      this.favoriteIds = new Set(favs.map(f => f.contentID));
+      this.favoriteIds = new Set(favs.map((f: { contentID: any; }) => f.contentID));
       this.markFavorites();
     });
   }
@@ -77,6 +76,3 @@ export class StoryLibraryComponent implements OnInit {
     }
   }
 }
-
-
-

@@ -2,6 +2,9 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { ISubscription } from '../../Models/isubscription';
+import { SubscriptionsService } from '../../services/subscriptions.service';
+
 
 @Component({
   selector: 'app-subscription',
@@ -11,14 +14,25 @@ import { Router, RouterModule } from '@angular/router';
   imports: [CommonModule, FormsModule, RouterModule]
 })
 export class SubscriptionComponent {
-  plans = [
-    { Id:1,name: 'الخطة الشهرية', price: 100 },
-    { Id:2,name: 'الخطة السنوية', price: 900 }
-  ];
+  plans: ISubscription[] = [];
+  mySubscriptions: ISubscription[] = [];
 
-  constructor(private router: Router) {}
+  constructor(private router: Router,
+    private subscriptionService: SubscriptionsService) {}
 
-  choosePlan(plan: { name: string; price: number }) {
+  ngOnInit() {
+    this.subscriptionService.getPlans().subscribe((data) => {
+      console.log(data);
+      this.plans = data;
+    });
+
+    this.subscriptionService.getMySubscriptions().subscribe((data) => {
+      console.log(data);
+      this.mySubscriptions = data;
+    });
+  }
+
+    choosePlan(plan: ISubscription) {
     localStorage.setItem('subscriptionPlan', JSON.stringify(plan));
     this.router.navigate(['/payment']);
   }

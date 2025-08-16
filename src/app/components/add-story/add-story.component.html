@@ -23,8 +23,7 @@
           <div class="card shadow p-4">
             <h3 class="mb-4 text-center text">اضافة القصة</h3>
 
-            <!--Story Title is here-->
-            <form>
+            <form (submit)="addStory(); $event.preventDefault()">
               <div class="mb-3">
                 <label class="form-label">عنوان القصة</label>
                 <input
@@ -32,10 +31,11 @@
                   class="form-control"
                   placeholder="أدخل عنوان القصة"
                   required
+                  [(ngModel)]="StoryData.title"
+                  name="title"
                 />
               </div>
 
-              <!--Story Description is here-->
               <div class="mb-3">
                 <label class="form-label">الوصف</label>
                 <textarea
@@ -43,10 +43,11 @@
                   rows="2"
                   placeholder="اكتب وصفًا قصيرًا..."
                   required
+                  [(ngModel)]="StoryData.description"
+                  name="description"
                 ></textarea>
               </div>
 
-              <!--The Cover of The Story is here-->
               <div class="mb-3">
                 <label class="form-label">رابط صورة الغلاف</label>
                 <input
@@ -54,10 +55,11 @@
                   class="form-control"
                   placeholder="https://example.com/story-image.jpg"
                   required
+                  [(ngModel)]="StoryData.imgUrl"
+                  name="imgUrl"
                 />
               </div>
 
-              <!--Story Content is here-->
               <div class="mb-3">
                 <label class="form-label">نص القصة</label>
                 <textarea
@@ -65,10 +67,12 @@
                   rows="6"
                   placeholder="اكتب نص القصة هنا..."
                   required
+                  [(ngModel)]="StoryData.text_Content"
+                  name="text_Content"
                 ></textarea>
               </div>
 
-              <!-- Categries Part is here -->
+              <!-- Categories Part -->
               <div class="mb-4">
                 <label class="form-label fw-bold d-block">اختر الفئات</label>
 
@@ -81,79 +85,27 @@
                     overflow-y: auto;
                   "
                 >
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
+                  <div
+                    class="form-check d-flex align-items-center gap-2 mb-2"
+                    *ngFor="let cat of categories"
+                  >
                     <input
                       class="form-check-input ms-2"
                       type="checkbox"
-                      id="cat1"
-                      value="Food"
+                      [id]="'cat' + cat.categoryID"
+                      [value]="cat.categoryID"
                     />
-                    <label class="form-check-label" for="cat1"> الطعام</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat2"
-                      value="Education"
-                    />
-                    <label class="form-check-label" for="cat2"> التعليم</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat3"
-                      value="Entertainment"
-                    />
-                    <label class="form-check-label" for="cat3"> الترفيه</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat4"
-                      value="Health"
-                    />
-                    <label class="form-check-label" for="cat4"> الصحة</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat5"
-                      value="Stories"
-                    />
-                    <label class="form-check-label" for="cat5"> القصص</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat6"
-                      value="Science"
-                    />
-                    <label class="form-check-label" for="cat6"> العلوم</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat7"
-                      value="Music"
-                    />
-                    <label class="form-check-label" for="cat7"> الموسيقى</label>
+                    <label
+                      class="form-check-label"
+                      [for]="'cat' + cat.categoryID"
+                    >
+                      {{ cat.name }}
+                    </label>
                   </div>
                 </div>
               </div>
 
-              <!--Check if it is free or not-->
+              <!-- Check if free -->
               <div class="mb-4">
                 <label class="form-label fw-bold d-block"
                   >هل القصة مجانية؟</label
@@ -163,6 +115,7 @@
                     class="form-check-input ms-2"
                     type="checkbox"
                     id="isFree"
+                    name="isFree"
                   />
                   <label class="form-check-label" for="isFree"
                     >نعم، القصة مجانية</label
@@ -172,7 +125,11 @@
 
               <div class="d-flex justify-content-right gap-2 mt-4">
                 <button type="submit" class="btn btn-success px-4">حفظ</button>
-                <button class="btn btn-secondary px-4" (click)="goBack()">
+                <button
+                  type="button"
+                  class="btn btn-secondary px-4"
+                  (click)="goBack()"
+                >
                   رجوع
                 </button>
               </div>

@@ -23,15 +23,32 @@
           <div class="card shadow p-4">
             <h3 class="mb-4 text-center text-primary">تعديل الفيديو</h3>
 
-            <form>
+            <form
+              [formGroup]="videoForm"
+              (ngSubmit)="onSubmit()"
+              *ngIf="!isLoading; else loading"
+            >
               <div class="mb-3">
                 <label class="form-label">عنوان الفيديو</label>
                 <input
                   type="text"
                   class="form-control"
+                  formControlName="title"
                   placeholder="أدخل عنوان الفيديو"
                   required
                 />
+                <div
+                  *ngIf="
+                    videoForm.get('title')?.invalid &&
+                    (videoForm.get('title')?.dirty ||
+                      videoForm.get('title')?.touched)
+                  "
+                  class="text-danger"
+                >
+                  <small *ngIf="videoForm.get('title')?.errors?.['required']"
+                    >هذا الحقل مطلوب</small
+                  >
+                </div>
               </div>
 
               <div class="mb-3">
@@ -39,9 +56,23 @@
                 <textarea
                   class="form-control"
                   rows="3"
+                  formControlName="description"
                   placeholder="اكتب وصفًا قصيرًا..."
                   required
                 ></textarea>
+                <div
+                  *ngIf="
+                    videoForm.get('description')?.invalid &&
+                    (videoForm.get('description')?.dirty ||
+                      videoForm.get('description')?.touched)
+                  "
+                  class="text-danger"
+                >
+                  <small
+                    *ngIf="videoForm.get('description')?.errors?.['required']"
+                    >هذا الحقل مطلوب</small
+                  >
+                </div>
               </div>
 
               <div class="mb-3">
@@ -49,20 +80,51 @@
                 <input
                   type="url"
                   class="form-control"
+                  formControlName="url"
                   placeholder="https://example.com/video.mp4"
                   required
                 />
+                <div
+                  *ngIf="
+                    videoForm.get('url')?.invalid &&
+                    (videoForm.get('url')?.dirty ||
+                      videoForm.get('url')?.touched)
+                  "
+                  class="text-danger"
+                >
+                  <small *ngIf="videoForm.get('url')?.errors?.['required']"
+                    >هذا الحقل مطلوب</small
+                  >
+                  <small *ngIf="videoForm.get('url')?.errors?.['pattern']"
+                    >الرجاء إدخال رابط صحيح</small
+                  >
+                </div>
               </div>
 
               <div class="mb-3">
                 <label class="form-label">المدة (بالدقائق)</label>
                 <input
-                  type="number"
-                  min="1"
+                  type="text"
                   class="form-control"
+                  formControlName="duration"
                   placeholder="أدخل مدة الفيديو"
                   required
                 />
+                <div
+                  *ngIf="
+                    videoForm.get('duration')?.invalid &&
+                    (videoForm.get('duration')?.dirty ||
+                      videoForm.get('duration')?.touched)
+                  "
+                  class="text-danger"
+                >
+                  <small *ngIf="videoForm.get('duration')?.errors?.['required']"
+                    >هذا الحقل مطلوب</small
+                  >
+                  <small *ngIf="videoForm.get('duration')?.errors?.['min']"
+                    >يجب أن تكون المدة على الأقل دقيقة واحدة</small
+                  >
+                </div>
               </div>
 
               <div class="mb-4">
@@ -76,75 +138,26 @@
                     max-height: 180px;
                     overflow-y: auto;
                   "
+                  formArrayName="selectedCategories"
                 >
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
+                  <div
+                    class="form-check d-flex align-items-center gap-2 mb-2"
+                    *ngFor="let category of categories; let i = index"
+                  >
                     <input
                       class="form-check-input ms-2"
                       type="checkbox"
-                      id="cat1"
-                      value="Food"
+                      [id]="'cat' + category.categoryID"
+                      [value]="category.categoryID"
+                      (change)="onCategoryChange($event, category.categoryID)"
+                      [checked]="i === 0"
                     />
-                    <label class="form-check-label" for="cat1"> الطعام</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat2"
-                      value="Education"
-                    />
-                    <label class="form-check-label" for="cat2"> التعليم</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat3"
-                      value="Entertainment"
-                    />
-                    <label class="form-check-label" for="cat3"> الترفيه</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat4"
-                      value="Health"
-                    />
-                    <label class="form-check-label" for="cat4"> الصحة</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat5"
-                      value="Stories"
-                    />
-                    <label class="form-check-label" for="cat5"> القصص</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat6"
-                      value="Science"
-                    />
-                    <label class="form-check-label" for="cat6"> العلوم</label>
-                  </div>
-
-                  <div class="form-check d-flex align-items-center gap-2 mb-2">
-                    <input
-                      class="form-check-input ms-2"
-                      type="checkbox"
-                      id="cat7"
-                      value="Music"
-                    />
-                    <label class="form-check-label" for="cat7"> الموسيقى</label>
+                    <label
+                      class="form-check-label"
+                      [for]="'cat' + category.categoryID"
+                    >
+                      {{ category.name }}
+                    </label>
                   </div>
                 </div>
               </div>
@@ -158,6 +171,7 @@
                     class="form-check-input ms-2"
                     type="checkbox"
                     id="isFree"
+                    formControlName="isFree"
                   />
                   <label class="form-check-label" for="isFree"
                     >نعم، الفيديو مجاني</label
@@ -169,11 +183,25 @@
                 <button type="submit" class="btn btn-success px-4">
                   حفظ التعديلات
                 </button>
-                <button class="btn btn-secondary" (click)="goBack()">
+
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  (click)="goBack()"
+                >
                   رجوع
                 </button>
               </div>
             </form>
+
+            <ng-template #loading>
+              <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">جاري التحميل...</span>
+                </div>
+                <p class="mt-2">جاري تحميل بيانات الفيديو...</p>
+              </div>
+            </ng-template>
           </div>
         </div>
       </div>
